@@ -29,6 +29,12 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 
 .ui.dot{border-radius:50%;width:38px;height:38px;top:48px;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 .ui.bar{height:8px;border-radius:4px}
 .ui.pic{left:12px;right:12px;top:150px;height:200px;border-radius:14px;background:rgba(255,255,255,.28)}
+.gst{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.gst svg{display:block;width:26px;height:26px;margin:6px}
+.gpost{display:flex;align-items:center;justify-content:center}
+.gpost svg{width:150px;height:auto;filter:drop-shadow(0 2px 6px rgba(120,30,80,.25))}
+.gact{position:absolute;z-index:1;left:12px;top:360px;display:flex;gap:12px}
+.gact svg{display:block;width:20px;height:20px}
 .back .ui{background:rgba(255,255,255,.75)}
 .back .ui.pic{background:rgba(255,255,255,.5)}
 .col{width:350px;max-width:100%;margin-top:12px;display:flex;flex-direction:column;flex:none}
@@ -82,7 +88,7 @@ footer{padding:0 16px 52px;font-size:12px;line-height:16px;color:#737373;text-al
 </style>
 </head>
 <body>
-<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#ffc35c;color:#0e1a4a;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:700 16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:3px;background:#0e1a4a;color:#ffc35c;font:800 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with Instagram. Nothing you type is sent or saved. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#2f4fb8;color:#f3f8fd;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:600 16px/1.4 Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:1px 8px;border:2px solid #0e1a4a;border-radius:3px;background:#ffc35c;color:#0e1a4a;box-shadow:2px 2px 0 #0e1a4a;font:700 14px/1.4 'Pixelify Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with Instagram. Nothing you type is sent or saved. <a href="../index.html" style="color:#ffc35c;text-decoration:underline;font:inherit;font-weight:700">Back to iForgor</a></div>
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
 <main>
   <div class="art">
@@ -95,11 +101,12 @@ footer{padding:0 16px 52px;font-size:12px;line-height:16px;color:#737373;text-al
       </div></div>
       <div class="ph front"><div class="scr">
         <span class="notch"></span>
-        <i class="ui dot" style="left:16px"></i><i class="ui dot" style="left:64px"></i><i class="ui dot" style="left:112px"></i><i class="ui dot" style="left:160px"></i>
+        <i class="ui dot gst" style="left:16px"><svg viewBox="0 0 48 48"><g transform="translate(1 1.6)" stroke-width="3.5"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M15 25C18 19.5 23 16.5 29 16.5C35.5 16.5 40 20.5 40 25.5C40 30.5 35.5 33.5 29 33.5C23 33.5 18 30.5 15 25Z"/><path d="M15 25C12.5 21 9.5 17.5 6 16.5C6.5 20 7.5 22.5 9.5 25C7.5 27.5 6.5 30 6 33.5C9.5 32.5 12.5 29 15 25Z"/><path d="M21.5 18.6C22.5 13.5 26 10.8 31 10.8C29.8 12.8 29.6 14.8 30.6 16.6"/></g><circle cx="33.5" cy="23.5" r="2.3" fill="#fff"/></g></svg></i><i class="ui dot" style="left:64px"></i><i class="ui dot" style="left:112px"></i><i class="ui dot" style="left:160px"></i>
         <i class="ui bar" style="left:14px;top:122px;width:96px"></i>
-        <i class="ui pic"></i>
-        <i class="ui bar" style="left:14px;top:366px;width:160px"></i><i class="ui bar" style="left:14px;top:382px;width:110px"></i>
-        <i class="ui bar" style="left:14px;top:398px;width:130px"></i>
+        <i class="ui pic gpost"><svg viewBox="3 6 46 32"><g stroke-width="2.3"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M15 25C18 19.5 23 16.5 29 16.5C35.5 16.5 40 20.5 40 25.5C40 30.5 35.5 33.5 29 33.5C23 33.5 18 30.5 15 25Z"/><path d="M15 25C12.5 21 9.5 17.5 6 16.5C6.5 20 7.5 22.5 9.5 25C7.5 27.5 6.5 30 6 33.5C9.5 32.5 12.5 29 15 25Z"/><path d="M21.5 18.6C22.5 13.5 26 10.8 31 10.8C29.8 12.8 29.6 14.8 30.6 16.6"/></g><circle cx="33.5" cy="23.5" r="2.3" fill="#fff"/></g><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="43.5" cy="17" r="1.6"/><circle cx="46" cy="11" r="2.2"/></g></svg></i>
+        <span class="gact"><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.6 2.8 13.3 2.8 9.4C2.8 6.6 4.9 4.6 7.5 4.6C9.4 4.6 11 5.7 12 7.3C13 5.7 14.6 4.6 16.5 4.6C19.1 4.6 21.2 6.6 21.2 9.4C21.2 13.3 18 16.6 12 20.5Z" fill="#fff"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 12A8.5 8.5 0 1 1 17.4 5.4A8.5 8.5 0 0 1 20.5 12Z M20.5 12L21.5 20.5L15.8 18.9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3L10 13.5M21.5 3L14.6 21L10 13.5L2.5 9.6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <i class="ui bar" style="left:14px;top:392px;width:160px"></i><i class="ui bar" style="left:14px;top:408px;width:110px"></i>
+        <i class="ui bar" style="left:14px;top:424px;width:130px"></i>
       </div></div>
     </div>
 
