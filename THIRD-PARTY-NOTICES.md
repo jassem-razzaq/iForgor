@@ -34,4 +34,4 @@ The leak check queries the [Pwned Passwords](https://haveibeenpwned.com/Password
 
 ## Fonts
 
-The fonts in `assets/fonts/` come from Google Fonts and are hosted with the site. All of them are licensed under the SIL Open Font License 1.1. Each font's copyright notice and the full license are in `assets/fonts/LICENSES.txt`. `pixelify-two-700.woff2` is a modified copy of Pixelify Sans with a redrawn 2, under the same license.
+The fonts in `assets/fonts/` come from Google Fonts and are hosted with the site. All of them are licensed under the SIL Open Font License 1.1. Each font's copyright notice and the full license are in `assets/fonts/LICENSES.txt`.
