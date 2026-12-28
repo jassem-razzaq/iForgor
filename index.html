@@ -469,92 +469,71 @@
         box-shadow: none;
       }
 
-      .lead2 {
-        margin: -6px 0 22px;
-        font-size: 17px;
+      /* Practice logins: a caution-taped band of screenshot tiles */
+      .plog {
+        border-block: 16px solid #0e1a4a;
+        border-image: repeating-linear-gradient(
+            -45deg,
+            #0e1a4a 0 12px,
+            #ffc35c 12px 24px
+          )
+          16;
+      }
+      .plog h2 {
+        font-size: clamp(36px, 5.6vw, 72px);
+        margin: 0 0 clamp(24px, 3.4vw, 44px);
       }
       .pgrid {
-        display: grid;
-        gap: 24px;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px 18px;
       }
       .pcard {
-        display: grid;
-        gap: 4px;
-        align-content: start;
-        background: var(--card);
-        color: var(--ink);
-        text-decoration: none;
-        border: 3px solid var(--line);
+        flex: 0 0 calc((100% - 18px) / 2);
+        display: block;
         border-radius: 6px;
-        padding: 14px;
+        transition: transform 0.12s;
+      }
+      .pcard img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        background: var(--water);
+        border: 4px solid #0e1a4a;
+        border-radius: 6px;
         box-shadow: 6px 6px 0 var(--shadow);
-        transition:
-          transform 0.12s,
-          box-shadow 0.12s;
+        transition: box-shadow 0.12s;
       }
       .pcard:hover {
         transform: translate(-2px, -2px);
+      }
+      .pcard:hover img {
         box-shadow: 8px 8px 0 var(--shadow);
       }
-      .pcard b {
-        font-family: "Pixelify Sans", Inter, sans-serif;
-        font-variant-ligatures: none;
-        font-size: 21px;
-        font-weight: 700;
-        margin-top: 10px;
-      }
-      .thumb {
-        display: grid;
-        place-items: center;
-        height: 124px;
-        border-radius: 4px;
-        border: 2px solid var(--line);
-        overflow: hidden;
-        background: var(--pb);
-      }
-      .mock {
-        width: var(--pmw, 60%);
-        justify-self: var(--pmj, center);
-        margin-inline: var(--pmm, 0);
-        display: grid;
-        gap: 7px;
-        padding: 12px;
-        border-radius: var(--pcr, 6px);
-        background: var(--pc);
-        border: 1.5px solid var(--pe, transparent);
-        box-shadow: var(--ps, none);
-      }
-      .mock i {
-        display: block;
-      }
-      .mock .tl {
-        height: var(--pth, 7px);
-        width: var(--ptw, 45%);
-        justify-self: var(--pta, center);
-        border-radius: 2px;
-        background: var(--pt);
-      }
-      .mock .ln {
-        height: 12px;
-        border-radius: var(--plr, 2px);
-        background: var(--pl);
-        border: 1.5px solid transparent;
-        border-color: var(--ple, transparent);
-      }
-      .mock .btn {
-        height: var(--pnh, 12px);
-        width: var(--pnw, 100%);
-        justify-self: var(--pna, stretch);
-        border-radius: var(--pnr, 2px);
-        background: var(--pn);
+      @media (min-width: 760px) {
+        .pgrid {
+          gap: 40px 36px;
+        }
+        .pcard {
+          flex-basis: calc((100% - 72px) / 3);
+        }
+        .pcard img {
+          border-width: 5px;
+          box-shadow: 8px 8px 0 var(--shadow);
+        }
+        .pcard:hover img {
+          box-shadow: 10px 10px 0 var(--shadow);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .goldie,
         .say {
           animation: none;
         }
-        .pcard {
+        .pcard,
+        .pcard img {
           transition: none;
         }
       }
@@ -678,12 +657,9 @@
         </div>
       </section>
 
-      <section class="band water" id="practice">
+      <section class="band deep plog" id="practice">
         <div class="wrap">
-          <h2>Practice the login</h2>
-          <p class="lead2">
-            Simulate the real sign-in screen for maximum brain rember activity.
-          </p>
+          <h2><span id="pcount">22</span> practice logins</h2>
           <div class="pgrid" id="pgrid"></div>
         </div>
       </section>
@@ -747,343 +723,39 @@
           )
           .join("");
 
-        const LOOKS = {
-          amazon: {
-            label: "Amazon sign-in",
-            lines: 1,
-            pb: "#fff",
-            pc: "#fff",
-            pe: "#ddd",
-            pcr: "8px",
-            pt: "#0f1111",
-            ptw: "32%",
-            pta: "start",
-            pl: "#fff",
-            ple: "#888c8c",
-            plr: "3px",
-            pn: "#FFD814",
-            pnr: "99px",
-          },
-          apple: {
-            label: "Apple sign-in",
-            lines: 1,
-            pb: "#f5f5f7",
-            pc: "#fff",
-            pcr: "12px",
-            ps: "0 3px 10px rgba(0,0,0,.1)",
-            pt: "#1d1d1f",
-            ptw: "42%",
-            pth: "9px",
-            pl: "#fff",
-            ple: "#d2d2d7",
-            plr: "5px",
-            pn: "#0066cc",
-            pnw: "46%",
-            pna: "center",
-            pnh: "5px",
-          },
-          discord: {
-            label: "Discord login",
-            pb: "linear-gradient(160deg,#5865F2,#404EED)",
-            pc: "#313338",
-            pt: "#f2f3f5",
-            ptw: "55%",
-            pl: "#1e1f22",
-            pn: "#5865F2",
-          },
-          facebook: {
-            label: "Facebook login",
-            pb: "#f0f2f5",
-            pc: "#fff",
-            pcr: "8px",
-            ps: "0 2px 8px rgba(0,0,0,.12)",
-            pt: "#0866FF",
-            ptw: "44%",
-            pth: "9px",
-            pl: "#fff",
-            ple: "#dddfe2",
-            plr: "5px",
-            pn: "#0866FF",
-            pnr: "5px",
-          },
-          google: {
-            label: "Google sign-in",
-            lines: 1,
-            pb: "#fff",
-            pc: "#fff",
-            pe: "#dadce0",
-            pcr: "8px",
-            pt: "linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)",
-            ptw: "40%",
-            pl: "#fff",
-            ple: "#dadce0",
-            plr: "3px",
-            pn: "#1a73e8",
-            pnw: "38%",
-            pna: "end",
-            pnr: "3px",
-          },
-          instagram: {
-            label: "Instagram login",
-            pb: "#fafafa",
-            pc: "#fff",
-            pe: "#dbdbdb",
-            pcr: "2px",
-            pt: "#262626",
-            ptw: "48%",
-            pth: "9px",
-            pl: "#fafafa",
-            ple: "#dbdbdb",
-            plr: "3px",
-            pn: "#0095f6",
-            pnr: "6px",
-          },
-          microsoft: {
-            label: "Microsoft sign-in",
-            lines: 1,
-            pb: "#f2f2f2",
-            pc: "#fff",
-            pcr: "0",
-            ps: "0 2px 6px rgba(0,0,0,.2)",
-            pt: "#737373",
-            ptw: "34%",
-            pta: "start",
-            pl: "#fff",
-            ple: "transparent transparent #666",
-            plr: "0",
-            pn: "#0067b8",
-            pnw: "34%",
-            pna: "end",
-            pnr: "0",
-          },
-          netflix: {
-            label: "Netflix sign-in",
-            pb: "#000 linear-gradient(110deg,#4a1515 0 14%,#152647 14% 27%,#3d3010 27% 40%,#10331f 40% 52%,#331035 52% 65%,#4a2f15 65% 78%,#15384a 78% 90%,#262626 90%)",
-            pc: "rgba(0,0,0,.8)",
-            pcr: "3px",
-            pt: "#fff",
-            ptw: "34%",
-            pta: "start",
-            pl: "rgba(40,40,40,.9)",
-            ple: "#666",
-            plr: "3px",
-            pn: "#E50914",
-            pnr: "3px",
-          },
-          paypal: {
-            label: "PayPal login",
-            lines: 1,
-            pb: "#fff",
-            pc: "#fff",
-            pe: "#cbd2d6",
-            pcr: "10px",
-            pt: "linear-gradient(90deg,#003087 0 50%,#0079C1 50%)",
-            ptw: "36%",
-            pth: "9px",
-            pl: "#fff",
-            ple: "#9a9a9a",
-            plr: "4px",
-            pn: "#0070ba",
-            pnr: "99px",
-          },
-          reddit: {
-            label: "Reddit login",
-            pb: "#dae0e6",
-            pc: "#fff",
-            pcr: "12px",
-            pt: "#1c1c1c",
-            ptw: "30%",
-            pta: "start",
-            pl: "#eaedef",
-            plr: "99px",
-            pn: "#D93A00",
-            pnr: "99px",
-          },
-          spotify: {
-            label: "Spotify login",
-            pb: "linear-gradient(#2a2a2a,#000)",
-            pc: "#121212",
-            pcr: "6px",
-            pt: "#fff",
-            ptw: "56%",
-            pth: "9px",
-            pl: "#121212",
-            ple: "#727272",
-            plr: "3px",
-            pn: "#1ED760",
-            pnr: "99px",
-          },
-          tiktok: {
-            label: "TikTok login",
-            pb: "#fff",
-            pc: "#fff",
-            pt: "#161823",
-            ptw: "30%",
-            pth: "9px",
-            pl: "#f1f1f2",
-            pn: "#FE2C55",
-            pnr: "3px",
-          },
-          twitch: {
-            label: "Twitch login",
-            pb: "#0e0e10",
-            pc: "#18181b",
-            pcr: "6px",
-            pt: "#efeff1",
-            ptw: "50%",
-            pl: "#0e0e10",
-            ple: "#53535f",
-            plr: "4px",
-            pn: "#9147ff",
-            pnr: "4px",
-          },
-          x: {
-            label: "X login",
-            pb: "#5b7083",
-            pc: "#000",
-            pcr: "12px",
-            pt: "#e7e9ea",
-            ptw: "52%",
-            pta: "start",
-            pth: "9px",
-            pl: "#000",
-            ple: "#333639",
-            plr: "4px",
-            pn: "#eff3f4",
-            pnr: "99px",
-          },
-          snapchat: {
-            label: "Snapchat login",
-            lines: 1,
-            pb: "#fff",
-            pc: "#fff",
-            pt: "#FFFC00",
-            ptw: "24%",
-            pth: "16px",
-            pl: "#f2f2f2",
-            plr: "8px",
-            pn: "#0FADFF",
-            pnr: "99px",
-          },
-          "bank-of-america": {
-            label: "Bank of America sign-in",
-            pb: "#fff",
-            pc: "#fff",
-            pe: "#c7c7c7",
-            pcr: "2px",
-            pt: "#012169",
-            ptw: "50%",
-            pta: "start",
-            pl: "#fff",
-            ple: "#8a8a8a",
-            pn: "#0052c2",
-            pnw: "40%",
-            pna: "start",
-            pnr: "4px",
-          },
-          steam: {
-            label: "Steam sign-in",
-            pb: "linear-gradient(#171a21 0 18%,#1b2838 18%)",
-            pc: "#181a21",
-            pcr: "3px",
-            pt: "#1999ff",
-            ptw: "50%",
-            pta: "start",
-            pth: "5px",
-            pl: "#32353c",
-            pn: "linear-gradient(90deg,#06bfff,#2d73ff)",
-          },
-          "epic-games": {
-            label: "Epic Games sign-in",
-            pb: "#121212",
-            pc: "#202024",
-            pcr: "6px",
-            pt: "#fff",
-            ptw: "40%",
-            pth: "9px",
-            pl: "#2a2a2e",
-            ple: "#3d3d42",
-            plr: "4px",
-            pn: "#26bbff",
-            pnr: "4px",
-          },
-          nintendo: {
-            label: "Nintendo sign-in",
-            pb: "linear-gradient(#e60012 0 16%,#f2f2f2 16%)",
-            pc: "#fff",
-            pcr: "8px",
-            ps: "0 2px 8px rgba(0,0,0,.12)",
-            pt: "#e60012",
-            ptw: "38%",
-            pth: "9px",
-            pl: "#fff",
-            ple: "#c8c8c8",
-            plr: "6px",
-            pn: "#e60012",
-            pnr: "99px",
-          },
-          roblox: {
-            label: "Roblox login",
-            pb: "#111216",
-            pc: "transparent",
-            pt: "#fff",
-            ptw: "50%",
-            pth: "9px",
-            pl: "#191b1d",
-            ple: "#3b3d41",
-            plr: "8px",
-            pn: "#fff",
-            pnr: "8px",
-          },
-          github: {
-            label: "GitHub sign-in",
-            pb: "#fff",
-            pc: "#f6f8fa",
-            pe: "#d1d9e0",
-            pcr: "6px",
-            pt: "#1f2328",
-            ptw: "40%",
-            pl: "#fff",
-            ple: "#d1d9e0",
-            plr: "6px",
-            pn: "#1f883d",
-            pnr: "6px",
-          },
-          "riot-games": {
-            label: "Riot Games sign-in",
-            pb: "radial-gradient(circle at 72% 48%,#ffc35c 0 4%,#f28c28 9%,#1f8aa0 26%,#0b2a3a 52%,#06121f 80%)",
-            pmw: "34%",
-            pmj: "start",
-            pmm: "6%",
-            pc: "#fff",
-            pcr: "3px",
-            pt: "#EB0029",
-            ptw: "70%",
-            pth: "6px",
-            pl: "#ededed",
-            pn: "#D13639",
-            pnw: "24%",
-            pna: "center",
-            pnh: "14px",
-            pnr: "4px",
-          },
+        // Practice logins: one screenshot tile per site with a practice page
+        const PRACTICE = {
+          amazon: "Amazon sign-in",
+          apple: "Apple sign-in",
+          discord: "Discord login",
+          facebook: "Facebook login",
+          google: "Google sign-in",
+          instagram: "Instagram login",
+          microsoft: "Microsoft sign-in",
+          netflix: "Netflix sign-in",
+          paypal: "PayPal login",
+          reddit: "Reddit login",
+          spotify: "Spotify login",
+          tiktok: "TikTok login",
+          twitch: "Twitch login",
+          x: "X login",
+          snapchat: "Snapchat login",
+          "bank-of-america": "Bank of America sign-in",
+          steam: "Steam sign-in",
+          "epic-games": "Epic Games sign-in",
+          nintendo: "Nintendo sign-in",
+          roblox: "Roblox login",
+          github: "GitHub sign-in",
+          "riot-games": "Riot Games sign-in",
         };
-        const lookVars = (l) =>
-          Object.entries(l)
-            .filter(([k]) => /^p[a-z]+$/.test(k))
-            .map(([k, v]) => `--${k}:${v}`)
-            .join(";");
-        $("pgrid").innerHTML = Object.entries(LOOKS)
-          .map(([k, l]) => ({
-            l,
-            s: byId.get(l.site || k),
-            href: l.href || (byId.get(l.site || k) || {}).practice,
-          }))
-          .filter((o) => o.s && o.href)
-          .sort((a, b) => a.l.label.localeCompare(b.l.label))
+        const tiles = SITES.filter((s) => s.practice && PRACTICE[s.id])
+          .map((s) => ({ href: s.practice, label: PRACTICE[s.id] }))
+          .sort((a, b) => a.label.localeCompare(b.label));
+        $("pcount").textContent = tiles.length;
+        $("pgrid").innerHTML = tiles
           .map(
-            ({ l, href }) =>
-              `<a class="pcard" href="${href}"><span class="thumb" aria-hidden="true" style="${lookVars(l)}"><span class="mock"><i class="tl"></i>${'<i class="ln"></i>'.repeat(l.lines || 2)}<i class="btn"></i></span></span><b>${esc(l.label)}</b></a>`,
+            ({ href, label }) =>
+              `<a class="pcard" href="${esc(href)}" title="${esc(label)}"><img src="${esc(href.replace(/^logins\//, "assets/practice/").replace(/\.html$/, ".webp"))}" alt="${esc(label)}, practice page" width="800" height="500" loading="lazy" decoding="async" /></a>`,
           )
           .join("");
 

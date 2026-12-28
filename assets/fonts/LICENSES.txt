@@ -7,6 +7,10 @@ Pixelify Sans
 
 Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
 
+pixelify-two-700.woff2 is a modified copy of Pixelify Sans Bold that holds only
+the digit 2, redrawn without its bottom tail. It is released under the same
+license, under the name "iForgor Pixel Two".
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
