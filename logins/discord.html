@@ -23,6 +23,7 @@ body{min-height:100%;font:16px/1.4 "Noto Sans",system-ui,sans-serif;color:#F2F3F
 .brand .dot{width:38px;height:38px;background:#fff;border-radius:11px;display:grid;place-items:center}
 .brand .dot span{font-family:"Quicksand",sans-serif;font-weight:700;font-size:26px;color:#5865F2;line-height:1}
 .brand .mark{font-family:"Quicksand",sans-serif;font-weight:700;font-size:30px;color:#fff;letter-spacing:.4px}
+.brand .goldie{display:block;flex:none;width:40px;height:30px}
 .card{width:100%;max-width:784px;background:#313338;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.2);padding:32px;display:flex;gap:24px}
 .form{flex:1;min-width:0;max-width:413px;margin:0 auto}
 h1{font-size:24px;font-weight:600;color:#fff;margin:0 0 8px;text-align:center}
@@ -43,7 +44,7 @@ input:focus{outline:none;border-color:#00A8FC}
 .msg.err{background:rgba(242,63,66,.1);color:#FA777C}
 .msg.ok{background:rgba(59,165,93,.12);color:#3BA55D}
 .qr{width:232px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.qrwrap{position:relative;width:176px;height:176px;background:#fff;border-radius:8px;padding:11px}
+.qrwrap{position:relative;display:block;width:176px;height:176px;background:#fff;border-radius:8px;padding:11px}
 .qrwrap svg{display:block;width:100%;height:100%}
 .qrbadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:42px;height:42px;background:#fff;border-radius:10px;display:grid;place-items:center;box-shadow:0 0 0 5px #fff}
 .qrbadge span{font-family:"Quicksand",sans-serif;font-weight:700;color:#5865F2;font-size:26px;line-height:1}
@@ -57,7 +58,7 @@ input:focus{outline:none;border-color:#00A8FC}
 <body>
 <div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#ffc35c;color:#0e1a4a;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:700 16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:3px;background:#0e1a4a;color:#ffc35c;font:800 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with Discord. Nothing you type is sent or saved. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
-<div class="brand"><span class="dot"><span>?</span></span><span class="mark">iForgor</span></div>
+<div class="brand"><span class="dot"><span>?</span></span><span class="mark">iForgor</span><svg class="goldie" viewBox="0 0 47 35" aria-hidden="true"><path fill="#fff" d="M15 18C15 10 22 5 30 5C39 5 46 10.5 46 18C46 25.5 39 31 30 31C22 31 15 26 15 18ZM3 3C9 3.5 15 7.5 19.5 12.5L19.5 23.5C15 28.5 9 32.5 3 33C0.8 33.2 0.2 31 0.6 29C1.2 25 3 21 7 18C3 15 1.2 11 0.6 7C0.2 5 0.8 2.8 3 3ZM20 9.5C21.5 5 25 1 29.5 1C31.5 1 32.5 2 32.5 4C32.5 5.5 32 6.5 32 7.5ZM25 30L32 29.5C31 32 29 34 25.5 34.5C24.2 34.6 23.8 33.5 24.4 32.5ZM32 15.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM37.2 13.8a1.5 1.5 0 1 1 3 0a1.5 1.5 0 1 1 -3 0Z"/></svg></div>
 
 <main class="card">
   <form class="form" id="f" autocomplete="off" novalidate>
@@ -77,7 +78,7 @@ input:focus{outline:none;border-color:#00A8FC}
     <p class="reg">No account to rember? <button class="link" type="button">Register one to forgor</button></p>
   </form>
   <div class="qr">
-    <div class="qrwrap"><div id="qr"></div><div class="qrbadge"><span>?</span></div></div>
+    <a class="qrwrap" href="../in-memoriam.html" aria-label="QR code. Scan it or click it, if you rember"><div id="qr"><svg shape-rendering="crispEdges" aria-hidden="true" viewBox="0 0 41 41"><path stroke="#000" d="M0 0.5h7m3 0h1m2 0h1m2 0h1m1 0h4m3 0h1m2 0h2m1 0h2m1 0h7m-41 1h1m5 0h1m3 0h2m1 0h4m1 0h1m3 0h2m1 0h1m2 0h2m4 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h4m5 0h3m1 0h3m7 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m2 0h3m4 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2m3 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h3m3 0h2m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m2 0h1m3 0h3m5 0h2m1 0h1m1 0h1m-30 1h2m2 0h3m2 0h3m5 0h1m2 0h1m1 0h3m1 0h4m1 0h2m1 0h1m-37 1h1m3 0h1m3 0h2m1 0h1m4 0h3m1 0h4m2 0h1m1 0h9m1 0h3m-37 1h5m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h2m4 0h3m1 0h2m-40 1h1m1 0h1m1 0h2m1 0h1m5 0h2m1 0h2m2 0h3m1 0h2m4 0h1m1 0h4m3 0h2m-41 1h3m1 0h1m1 0h3m3 0h2m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h2m-39 1h2m3 0h1m1 0h2m2 0h1m5 0h3m2 0h1m2 0h2m2 0h3m2 0h1m3 0h1m1 0h1m-41 1h3m1 0h1m1 0h1m4 0h1m3 0h3m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m1 0h5m-40 1h2m4 0h2m1 0h2m1 0h1m1 0h3m5 0h3m1 0h1m2 0h3m1 0h1m2 0h1m-38 1h4m2 0h4m2 0h11m3 0h1m4 0h2m3 0h1m3 0h1m-41 1h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m3 0h4m1 0h1m1 0h2m3 0h2m1 0h1m2 0h2m-39 1h2m2 0h2m1 0h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m4 0h2m2 0h3m-39 1h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h1m1 0h5m2 0h4m1 0h1m1 0h1m1 0h1m2 0h2m-39 1h1m1 0h1m2 0h2m3 0h1m1 0h1m6 0h1m1 0h1m1 0h1m1 0h6m1 0h2m1 0h4m-40 1h1m3 0h1m2 0h4m3 0h1m1 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h7m-41 1h5m1 0h5m4 0h1m1 0h6m5 0h2m2 0h8m-39 1h1m2 0h1m3 0h2m1 0h1m2 0h2m1 0h3m2 0h1m7 0h1m1 0h2m6 0h1m-41 1h1m1 0h5m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m-40 1h1m2 0h2m1 0h3m2 0h5m1 0h2m7 0h8m2 0h2m1 0h1m-40 1h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2m3 0h3m1 0h2m1 0h1m1 0h2m-39 1h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h2m1 0h5m3 0h3m4 0h1m-37 1h1m3 0h3m2 0h3m5 0h1m1 0h1m1 0h3m1 0h1m3 0h4m2 0h2m1 0h2m-40 1h1m3 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h6m1 0h1m1 0h2m5 0h1m1 0h1m-38 1h1m1 0h3m1 0h2m2 0h11m2 0h1m1 0h3m1 0h1m2 0h3m2 0h1m-34 1h2m2 0h1m1 0h1m2 0h2m1 0h3m2 0h1m2 0h1m3 0h3m3 0h5m1 0h1m-40 1h1m1 0h1m1 0h2m2 0h1m1 0h4m2 0h1m1 0h7m1 0h4m1 0h5m1 0h2m-32 1h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m3 0h5m-41 1h7m1 0h1m1 0h2m6 0h1m2 0h5m2 0h5m1 0h1m1 0h2m-38 1h1m5 0h1m6 0h1m2 0h1m4 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h2m2 0h2m2 0h5m1 0h1m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h4m1 0h3m1 0h3m6 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m9 0h1m2 0h1m1 0h2m2 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-41 1h1m5 0h1m2 0h2m4 0h5m1 0h1m1 0h1m2 0h2m4 0h2m2 0h2m1 0h1m-40 1h7m3 0h3m1 0h5m1 0h4m2 0h3m1 0h1m1 0h2m3 0h1m1 0h1"/></svg></div><div class="qrbadge" aria-hidden="true"><span>?</span></div></a>
     <h2>Rember with QR Code</h2>
     <p>Rember to scan this with the <b>iForgor</b> mobile app to log in instantly. Assuming you didn't forgor your PIN.</p>
   </div>
@@ -88,19 +89,6 @@ input:focus{outline:none;border-color:#00A8FC}
 <script src="../assets/common-passwords.js"></script>
 <script>
 {
-  const N = 25, cell = 100 / N;
-  let seed = 20240607;
-  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
-  const inCenter = (x, y) => x >= 9 && x <= 15 && y >= 9 && y <= 15;
-  let mods = '';
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    if (inFinder(x, y) || inCenter(x, y)) continue;
-    if (rnd() > 0.46) mods += `<rect x="${(x * cell).toFixed(2)}" y="${(y * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}"/>`;
-  }
-  const finder = (ox, oy) => `<rect x="${ox * cell}" y="${oy * cell}" width="${7 * cell}" height="${7 * cell}"/><rect x="${(ox + 1) * cell}" y="${(oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#fff"/><rect x="${(ox + 2) * cell}" y="${(oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="#000"/>`;
-  const qr = document.getElementById('qr');
-  if (qr) qr.innerHTML = `<svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000">${mods}${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}</g></svg>`;
 
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};

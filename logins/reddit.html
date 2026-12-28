@@ -104,6 +104,8 @@ h1{font-size:24px;line-height:1.25;font-weight:700;text-align:center;margin:0 0 
 /* start below the iForgor practice banner (and below the header on phones) */
 .scrim{top:var(--iforgor-banner,0px)}
 @media(max-width:600px){.scrim{top:calc(57px + var(--iforgor-banner,0px))}}
+/* Goldie the goldfish, drawn in this logo's style */
+.logo .goldie{width:1.07em;height:1.07em;margin:-.535em .27em -.535em 0;vertical-align:.33em}
 </style>
 </head>
 <body>
@@ -111,7 +113,7 @@ h1{font-size:24px;line-height:1.25;font-weight:700;text-align:center;margin:0 0 
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
 <div class="bg" inert aria-hidden="true">
   <header class="top">
-    <span class="logo">iforgor</span>
+    <span class="logo"><svg class="goldie" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><circle cx="96" cy="96" r="96" fill="#FF4500"/><g transform="translate(97 98) scale(1.06) translate(-96 -156)" fill="#fff" stroke="#000" stroke-width="9" stroke-linejoin="round"><path d="M80 160C64 144 46 134 32 138C38 150 44 159 52 166C44 173 38 183 34 195C48 198 66 188 80 172Z"/><path d="M94 141C96 124 112 113 132 116C126 124 124 131 128 139Z"/><path d="M72 166C78 141 106 131 130 137C150 142 160 155 160 168C160 183 146 196 122 197C98 198 80 187 72 166Z"/><circle cx="134" cy="160" r="16"/><circle cx="136.5" cy="160" r="7.5" fill="#000" stroke="none"/></g></svg>iforgor</span>
     <div class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#0f1a1c" stroke-width="1.7"/><path d="M13 13l5 5" stroke="#0f1a1c" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search what you forgor</span></div>
     <div class="acts">
       <button class="pill get" type="button">Get App (you'll forgor)</button>

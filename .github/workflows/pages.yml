@@ -26,7 +26,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r index.html requirements.html about.html 404.html logins assets .nojekyll _site/
+          cp -r index.html requirements.html about.html 404.html in-memoriam.html logins assets .nojekyll _site/
           # Mascot drafts stay in the repo but are not part of the site
           rm -rf _site/assets/mascots
 
