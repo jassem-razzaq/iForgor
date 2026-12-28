@@ -23,7 +23,8 @@
 .req ul{margin:0 0 12px;padding-left:20px}
 .req li{margin:3px 0}
 .req ul ul{margin:3px 0 0}
-.also{font-size:14px;color:var(--mute);margin:0 0 12px}
+.req h4{font-size:14px;font-weight:600;line-height:1.4;margin:0 0 2px}
+.req .also{font-size:14px;color:var(--mute);margin:0 0 12px}
 .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:15px}
 .links a{min-height:36px;display:inline-flex;align-items:center}
 #none{color:var(--mute);margin:0}
@@ -71,8 +72,8 @@ const item = r => {
 const card = s => `<article class="req" id="${s.id}" data-name="${esc(s.name.toLowerCase())}">
   <h3>${esc(s.name)}</h3>
   <ul>${s.rules.map(item).join('')}</ul>
-  ${s.notes && !s.fake ? `<p class="also">Also checks: ${esc(s.notes.map(lowerFirst).join('; '))}</p>` : ''}
-  ${s.old && !s.fake ? `<p class="also">Made it a while ago? ${esc(s.old)}</p>` : ''}
+  ${s.notes && !s.fake ? `<h4>Also checks</h4><ul class="also">${s.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+  ${s.old && !s.fake ? `<h4>Made it a while ago?</h4><p class="also">${esc(s.old)}</p>` : ''}
   <div class="links"><a href="index.html#${s.id}">Check a password</a>${s.practice ? `<a href="${s.practice}">Practice login</a>` : ''}</div>
 </article>`;
 const groups = [...new Set(SITES.map(s => s.g))];
