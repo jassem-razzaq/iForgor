@@ -194,6 +194,71 @@
         transform: translateY(-70%) rotate(45deg);
         pointer-events: none;
       }
+      /* Site list: each category stands out from the sites under it */
+      optgroup {
+        font-weight: 700;
+        color: var(--blue);
+        background: var(--soft);
+      }
+      option {
+        font-weight: 400;
+        color: var(--ink);
+        background: var(--field);
+      }
+      /* Browsers with customizable selects also get a bordered box per category */
+      @supports (appearance: base-select) {
+        select,
+        ::picker(select) {
+          appearance: base-select;
+        }
+        select::picker-icon {
+          display: none;
+        }
+        ::picker(select) {
+          margin-top: 6px;
+          padding: 10px;
+          max-height: min(62vh, 560px);
+          background: var(--card);
+          border: 3px solid var(--line);
+          border-radius: 6px;
+          box-shadow: 5px 5px 0 var(--shadow);
+        }
+        optgroup {
+          margin: 0 0 10px;
+          padding: 6px 0 0;
+          border: 2px solid var(--line);
+          border-radius: 6px;
+          overflow: hidden;
+          font: 700 17px/1.3 "Pixelify Sans", Inter, system-ui, sans-serif;
+          font-variant-ligatures: none;
+          color: var(--ink);
+          background: var(--soft);
+        }
+        optgroup:last-child {
+          margin-bottom: 0;
+        }
+        optgroup > option:first-of-type {
+          margin-top: 6px;
+          border-top: 2px solid var(--line);
+        }
+        option {
+          padding: 8px 12px;
+          font: 400 16px/1.4 Inter, system-ui, sans-serif;
+          color: var(--ink);
+          background: var(--card);
+        }
+        option:hover,
+        option:focus-visible {
+          background: var(--passbg);
+          outline: none;
+        }
+        option:checked {
+          font-weight: 600;
+        }
+        option::checkmark {
+          color: var(--orange);
+        }
+      }
       .field {
         margin-bottom: 18px;
       }
