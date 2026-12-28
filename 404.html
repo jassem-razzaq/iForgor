@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · iForgor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:#2f4fb8;color:#f3f8fd;font:17px/1.5 Inter,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:128px;height:128px;image-rendering:pixelated}
+h1{font:700 clamp(32px,6vw,48px)/1.05 "Pixelify Sans",Inter,sans-serif;margin:16px 0 8px;font-variant-ligatures:none}
+p{margin:0 0 24px;color:#d6e4f7}
+a{display:inline-block;padding:12px 20px;background:#f28c28;color:#0e1a4a;font:700 18px "Pixelify Sans",Inter,sans-serif;text-decoration:none;border:3px solid #0e1a4a;border-radius:4px;box-shadow:4px 4px 0 #0e1a4a}
+a:hover{background:#ffc35c}
+a:focus-visible{outline:3px solid #ffc35c;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img id="goldie" alt="" width="128" height="128">
+  <h1>i forgor this page</h1>
+  <p>It doesn't exist, or it swam off.</p>
+  <a id="home" href="/">Back to iForgor</a>
+</main>
+<script>
+{
+  // On a project site (user.github.io/repo/) the site lives under /repo/
+  const seg = location.pathname.split('/')[1];
+  const base = location.hostname.endsWith('github.io') && seg ? '/' + seg + '/' : '/';
+  document.getElementById('home').href = base;
+  document.getElementById('goldie').src = base + 'assets/goldie.svg';
+}
+</script>
+</body>
+</html>

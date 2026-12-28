@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Steam sign-in parody</title>
+<meta name="claude:search" content="A parody of the Steam store sign-in page for iForgor, a website that helps you remember your real password. Looks like Steam's dark blue store with the STORE, COMMUNITY, ABOUT and SUPPORT header, a filled-in account name, a password field, a blue gradient Sign in button and a QR code panel, except the logo reads iFORGOR in Steam-style wide white capitals. Pressing Sign in checks the typed password against Steam's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Rubik:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;background:#1b2838;color:#c7d5e0;font:14px/1.4 "Motiva Sans","Albert Sans",Arial,Helvetica,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.in{width:min(940px,100% - 32px);margin:0 auto}
+
+/* global header */
+.gh{background:#171a21}
+.gh .in{position:relative;height:104px;display:flex;align-items:center}
+.logo{font-family:Rubik,"Motiva Sans",Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:.16em;color:#fff;line-height:1;margin:6px 34px 0 0;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px;margin-top:6px}
+.nav span{font-size:15px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:#dcdedf;padding:6px 9px 5px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav span.on{color:#1a9fff;border-bottom-color:#1a9fff}
+.ga{position:absolute;right:0;top:6px;display:flex;align-items:center;gap:10px;font-size:11px;color:#b8b6b4;white-space:nowrap}
+.inst{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 7px;border:0;border-radius:2px;background:#5c7e10;color:#fff;font-size:11px;cursor:pointer}
+.inst:hover{background:#6b9213}
+.tl{background:none;border:0;padding:0;font-size:11px;color:#b8b6b4;cursor:pointer}
+.tl:hover{color:#fff}
+.tl svg{vertical-align:1px;margin-left:3px}
+.burger{display:none;position:absolute;left:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;padding:0;place-items:center;cursor:pointer}
+
+/* main */
+.page{flex:1;background:radial-gradient(ellipse 70% 380px at 50% 0,rgba(42,71,94,.55),transparent 75%)}
+.wrap{width:min(740px,100% - 32px);margin:0 auto;padding:44px 0 48px}
+h1{font-size:32px;font-weight:600;line-height:1.1;color:#fff;margin:0 0 22px;letter-spacing:.01em}
+.panel{background:#181a21;border-radius:4px;box-shadow:0 0 18px rgba(0,0,0,.25);padding:34px 40px 36px;display:flex;gap:44px}
+.col{flex:1}
+.lab{display:block;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#afafaf;margin:0 0 6px}
+.lab.blue{color:#1999ff}
+.f+.f{margin-top:16px}
+.inp{display:block;width:100%;height:40px;border:0;border-radius:2px;background:#32353c;color:#fff;font:inherit;font-size:15px;padding:0 10px;outline:none;transition:background .15s}
+.inp:hover{background:#393c44}
+.inp:focus{background:#393c44;box-shadow:0 0 0 1px #1999ff}
+.f.bad .inp{box-shadow:0 0 0 1px #c15755}
+.f.good .inp{box-shadow:0 0 0 1px #5c7e10}
+.msg{font-size:12px;line-height:1.4;margin:8px 0 0}
+.msg.err{color:#c15755}
+.msg.ok{color:#a4d007}
+.rem{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;font-size:12px;color:#afafaf;cursor:pointer;position:relative}
+.rem input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border-radius:2px;background:#32353c;cursor:pointer;flex:none}
+.rem svg{position:absolute;left:3px;top:50%;transform:translateY(-50%);display:none;pointer-events:none}
+.rem input:checked+svg{display:block}
+.rem input:hover{background:#393c44}
+.go{display:block;width:min(270px,100%);height:46px;margin:26px auto 0;border:0;border-radius:2px;background:linear-gradient(90.64deg,#06bfff 2.1%,#2d73ff 98.87%);color:#fff;font-size:16px;font-weight:500;cursor:pointer}
+.go:hover{background:linear-gradient(90.64deg,#33ccff 2.1%,#4a87ff 98.87%)}
+.go:active{filter:brightness(.92)}
+.help{display:block;margin:16px auto 0;background:none;border:0;padding:0;color:#afafaf;font-size:12px;text-decoration:underline;cursor:pointer}
+.help:hover{color:#fff}
+.qrcol{width:200px;flex:none}
+.qrbox{width:200px;height:200px;background:#fff;border-radius:8px;padding:12px}
+.qrbox svg{display:block;width:100%;height:100%}
+.qrtxt{font-size:12px;line-height:1.45;color:#afafaf;text-align:center;margin:16px 0 0}
+.bl{background:none;border:0;padding:0;font-size:12px;color:#1999ff;cursor:pointer}
+.bl:hover{color:#fff}
+.parody{font-size:12px;line-height:1.5;color:#8f98a0;margin:14px 2px 0}
+.parody a{color:#c6d4df;text-decoration:none}
+.parody a:hover{color:#fff;text-decoration:underline}
+
+/* new account band */
+.join{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.08))}
+.join .wrap{padding:36px 0 40px;display:flex;align-items:center;gap:40px}
+.join .l{flex:none}
+.join h2{font-size:24px;font-weight:500;color:#fff;margin:0 0 14px;line-height:1.2}
+.mk{height:40px;padding:0 24px;border:0;border-radius:2px;background:#3d4450;color:#fff;font-size:15px;cursor:pointer}
+.mk:hover{background:#464d58}
+.join p{flex:1;margin:0;font-size:14px;line-height:1.5;color:#afafaf}
+.join p .bl{font-size:14px;color:#fff;text-decoration:underline}
+
+/* footer */
+.ft{background:#171a21;padding:16px 0 44px;font-size:12px;line-height:1.6;color:#8f98a0}
+.ft .in{border-top:1px solid #363c44;padding-top:16px}
+.ft p{margin:0 0 10px}
+.ft .lk{color:#c6d4df}
+.ft .sep{color:#61686d;margin:0 3px}
+
+.inst:focus-visible,.tl:focus-visible,.burger:focus-visible,.go:focus-visible,.help:focus-visible,.bl:focus-visible,.mk:focus-visible,.parody a:focus-visible{outline:2px solid #1999ff;outline-offset:2px}
+.rem input:focus-visible{outline:2px solid #1999ff;outline-offset:2px}
+
+@media(max-width:860px){.gh .in{height:52px;justify-content:center}.nav,.ga{display:none}.burger{display:grid}.logo{font-size:21px;margin:2px 0 0}}
+@media(max-width:640px){.wrap{padding:28px 0 36px}h1{font-size:26px;margin-bottom:16px}.panel{flex-direction:column;gap:32px;padding:26px 20px 28px}.qrcol{width:auto;display:flex;flex-direction:column;align-items:center}.qrbox{width:180px;height:180px;padding:10px}.qrcol .lab{align-self:stretch}.join .wrap{flex-direction:column;align-items:flex-start;gap:16px;padding:28px 0 32px}}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Steam. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<header class="gh">
+  <div class="in">
+    <button class="burger" type="button" aria-label="Menu"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="#dcdedf" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="logo">iFORGOR</div>
+    <nav class="nav" aria-label="Main">
+      <span class="on">Store</span><span>Community</span><span>About</span><span>Support</span>
+    </nav>
+    <div class="ga">
+      <button class="inst" type="button"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M2.8 5.2 6 8.4l3.2-3.2M1.5 10.8h9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Install iForgor</button>
+      <span><button class="tl" type="button">login</button> &nbsp;|&nbsp; <button class="tl" type="button">language<svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M0 0h8L4 5z" fill="#b8b6b4"/></svg></button></span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <main class="wrap">
+    <h1>Sign in</h1>
+    <div class="panel">
+      <form class="col" id="f" autocomplete="off" novalidate>
+        <div class="f">
+          <label class="lab blue" for="user">Sign in with account name</label>
+          <input class="inp" id="user" type="text" value="you_forgor" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        </div>
+        <div class="f" id="pwbox">
+          <label class="lab" for="pw">Password</label>
+          <input class="inp" id="pw" type="password" data-lpignore="true" data-1p-ignore aria-describedby="msg" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
+          <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+        </div>
+        <label class="rem"><input id="keep" type="checkbox" checked><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 6.4 4.6 9.1 10.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Remember me</label>
+        <button class="go" type="submit">Sign in</button>
+        <button class="help" type="button">Help, I can't sign in</button>
+      </form>
+      <div class="qrcol">
+        <div class="lab blue">Or sign in with QR</div>
+        <div class="qrbox" id="qr"></div>
+        <p class="qrtxt">Use the <button class="bl" type="button">iForgor Mobile App</button> to sign in via QR code</p>
+      </div>
+    </div>
+    <p class="parody">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Valve. <a href="../index.html">Back to iForgor</a></p>
+  </main>
+
+  <section class="join">
+    <div class="wrap">
+      <div class="l">
+        <h2>New to iForgor?</h2>
+        <button class="mk" type="button">Create an account</button>
+      </div>
+      <p>It's free and easy. Discover thousands of games to play with millions of new friends. <button class="bl" type="button">Learn more about iForgor</button></p>
+    </div>
+  </section>
+</div>
+
+<footer class="ft">
+  <div class="in">
+    <p>&copy; 2026 iForgor. All rights reserved. All trademarks are property of their respective owners in the US and other countries.<br>VAT included in all prices where applicable. <span class="lk">Privacy Policy</span><span class="sep">|</span><span class="lk">Legal</span><span class="sep">|</span><span class="lk">iForgor Subscriber Agreement</span><span class="sep">|</span><span class="lk">Refunds</span><span class="sep">|</span><span class="lk">Cookies</span></p>
+    <p><span class="lk">About iForgor</span><span class="sep">|</span><span class="lk">Jobs</span><span class="sep">|</span><span class="lk">iForgorworks</span><span class="sep">|</span><span class="lk">iForgor Distribution</span><span class="sep">|</span><span class="lk">Support</span><span class="sep">|</span><span class="lk">Gift Cards</span><span class="sep">|</span><span class="lk">iForgor</span><span class="sep">|</span><span class="lk">@iforgor</span></p>
+  </div>
+</footer>
+
+<script>
+{
+  const check = p => {
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    return {ok: true, txt: '\u2713 Fits Steam\u2019s rules.'};
+  };
+  // end check
+
+  const N = 25, cell = 100 / N;
+  let seed = 7302011;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const inFinder = (x, y) => (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+  let mods = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (inFinder(x, y)) continue;
+    if (x === 6 || y === 6 ? (x + y) % 2 === 0 : rnd() > 0.5) mods += `<rect x="${(x * cell).toFixed(2)}" y="${(y * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}"/>`;
+  }
+  const finder = (ox, oy) => `<rect x="${ox * cell}" y="${oy * cell}" width="${7 * cell}" height="${7 * cell}"/><rect x="${(ox + 1) * cell}" y="${(oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#fff"/><rect x="${(ox + 2) * cell}" y="${(oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="#000"/>`;
+  const qr = document.getElementById('qr');
+  if (qr) qr.innerHTML = `<svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000">${mods}${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}</g></svg>`;
+
+  const pw = document.getElementById('pw'), box = document.getElementById('pwbox'), msg = document.getElementById('msg');
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    box.classList.toggle('bad', !r.ok); box.classList.toggle('good', r.ok);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

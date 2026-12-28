@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iForgor mascot candidates</title>
+<meta name="claude:search" content="A gallery of mascot candidates for iForgor, a website that helps you remember your real password. Six characters inspired by the i forgor meme, each drawn as pixel art, a 16px favicon, flat vector and one signature style, shown on light or dark tiles. Switch between viewing by mascot or by art style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5fb,#0b1430);
+--ink:light-dark(#0e1a4a,#e6eefb);
+--mute:light-dark(#46557d,#a3b3d6);
+--card:light-dark(#ffffff,#111d44);
+--line:light-dark(#cddcee,#28386c);
+--acc:light-dark(#2f4fb8,#9db7ff);
+--lt:#fbfbf2;--dk:#0d1c24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mark{font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:var(--acc)}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);margin-top:8px}
+h2{font-size:clamp(28px,3.4vw,40px)}
+.lede{max-width:46em;color:var(--mute);margin:12px 0 0;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:24px}
+.grp{display:flex;align-items:center;gap:10px}
+.lab{font-size:15px;font-weight:600;color:var(--mute)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.m{border-top:1.5px solid var(--line);padding-block:clamp(24px,3vw,40px)}
+.mh{display:grid;gap:12px 32px;grid-template-columns:minmax(0,1fr);margin-bottom:20px}
+@media(min-width:900px){.mh{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.tag{font-size:18px;margin:6px 0 0;color:var(--acc);font-weight:600}
+.concept{margin:6px 0 0;color:var(--mute);max-width:52em}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sw i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+.fav{display:flex;flex-wrap:wrap;gap:10px}
+.fav div{display:flex;gap:12px;align-items:end;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line)}
+.fav .l{background:var(--lt)}.fav .d{background:var(--dk)}
+.fav img{display:block;image-rendering:pixelated}
+.favlab{font-size:13px;color:var(--mute);margin:0 0 6px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tile{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.art{aspect-ratio:1;display:grid;place-items:center;padding:10%;background:var(--lt)}
+body.dk .art{background:var(--dk)}
+.art img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated}
+.art.miss img{display:none}
+.art.miss::after{content:"File missing";color:#7a869c;font-size:15px}
+.tile figcaption{padding:10px 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cap b{font-weight:600;display:block}
+.cap span{color:var(--mute);font-size:14px}
+.mini{display:flex;gap:4px;flex:none}
+.mini img{width:30px;height:30px;border-radius:6px;padding:3px;display:block}
+.mini .l{background:var(--lt)}.mini .d{background:var(--dk)}
+.empty{color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1.5px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="mark">iForgor</span>
+  <h1>Mascot candidates</h1>
+  <p class="lede">Six characters inspired by the "i forgor" meme. Each one is drawn as pixel art, a 16px favicon, flat vector, and one signature style of its own. Flip the tiles to dark to see how they hold up on a dark page.</p>
+  <div class="bar">
+    <div class="grp"><span class="lab">View</span><div class="seg"><button type="button" data-k="view" data-v="mascot">By mascot</button><button type="button" data-k="view" data-v="style">By style</button></div></div>
+    <div class="grp"><span class="lab">Tiles</span><div class="seg"><button type="button" data-k="bg" data-v="light">Light</button><button type="button" data-k="bg" data-v="dark">Dark</button></div></div>
+  </div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap" id="main"></div></main>
+<footer class="band"><div class="wrap">Source files live in assets/mascots/, one folder per character.</div></footer>
+
+<script>
+{
+const MASCOTS = /*MANIFEST*/[
+ {
+  "slug": "sitter",
+  "name": "Benchley",
+  "tagline": "Sat down to remember. Forgor.",
+  "concept": "A chibi take on the meme's faceless navy silhouette: Benchley sits at a tiny cafe table, hand on a mug he forgot to drink, staring blankly while one small skull floats up as his only thought.",
+  "palette": [
+   "#eef5fb",
+   "#bcd6ee",
+   "#6f9bd6",
+   "#2f4fb8",
+   "#0e1a4a",
+   "#f3eee2",
+   "#a8551b"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "haze.svg",
+    "style": "Dreamy haze"
+   }
+  ]
+ },
+ {
+  "slug": "skully",
+  "name": "Skully",
+  "tagline": "Wrote it down. Crossed it out. Forgor anyway.",
+  "concept": "The skull from the meme turned into a soft, round, friendly mascot: a sticky note on its forehead holds a crossed-out password while its eyes roll up toward it, trying to remember. The icy blues, the blank dazed head tilt and the sweat drop carry the dreamy 'i forgor' mood.",
+  "palette": [
+   "#f4f1ea",
+   "#bcd6ee",
+   "#9fb7d6",
+   "#0e1a4a",
+   "#ffe680",
+   "#f2c94c",
+   "#d6127e",
+   "#f39ac2",
+   "#7cc6f2",
+   "#ffffff"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "sticker.svg",
+    "style": "Die-cut sticker"
+   }
+  ]
+ },
+ {
+  "slug": "wisp",
+  "name": "Wisp",
+  "tagline": "Half ghost, half memory leak.",
+  "concept": "A pale blue ghost whose lower half flakes away into drifting pixels, like a memory fading out. It stares blankly into space while your key, which has a tiny skull for a bow, slowly slips off its stubby arm.",
+  "palette": [
+   "#eef5fb",
+   "#bcd6ee",
+   "#6f9bd6",
+   "#2f4fb8",
+   "#0e1a4a",
+   "#f2b544",
+   "#a8551b",
+   "#f49ac8",
+   "#3255a4",
+   "#ff48b0",
+   "#f4eee0"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "riso.svg",
+    "style": "Risograph print"
+   }
+  ]
+ },
+ {
+  "slug": "goldfish",
+  "name": "Goldie",
+  "tagline": "Three-second memory, so nothing you type sticks around.",
+  "concept": "A goldfish with the legendary three-second memory, frozen mid blank stare in an icy-blue bowl while a lone skull floats in its thought bubble. It forgets everything you type, which is exactly the point.",
+  "palette": [
+   "#eef5fb",
+   "#bcd6ee",
+   "#6f9bd6",
+   "#2f4fb8",
+   "#0e1a4a",
+   "#f28c28",
+   "#e5622a",
+   "#ffc35c",
+   "#f7f3e8",
+   "#233f9c"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "ink.svg",
+    "style": "Hand-inked line art"
+   }
+  ]
+ },
+ {
+  "slug": "padlock",
+  "name": "Lockie",
+  "tagline": "Forgot its own combination. Again.",
+  "concept": "A chunky icy-blue padlock with a tiny skull for a keyhole, staring blankly into space and scratching its shackle because it forgot its own combination. It ties the 'i forgor' skull gag straight to passwords.",
+  "palette": [
+   "#bcd6ee",
+   "#6f9bd6",
+   "#2f4fb8",
+   "#0e1a4a",
+   "#d7dee8",
+   "#8d9bb0",
+   "#f4efe1",
+   "#d6127e"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "clay.svg",
+    "style": "Soft 3D clay"
+   }
+  ]
+ },
+ {
+  "slug": "elephant",
+  "name": "Nellie",
+  "tagline": "Elephants never forget. Nellie forgor.",
+  "concept": "A baby elephant, the one animal famous for never forgetting, has tied a reminder string in a bow around her trunk and now stares at it cross-eyed with no idea what it was for.",
+  "palette": [
+   "#eaf3fc",
+   "#bcd6ee",
+   "#9fb7d6",
+   "#6f9bd6",
+   "#0e1a4a",
+   "#d6127e",
+   "#9c0d5c",
+   "#f56bb0"
+  ],
+  "styles": [
+   {
+    "file": "pixel.svg",
+    "style": "Pixel art"
+   },
+   {
+    "file": "pixel-16.svg",
+    "style": "Pixel art, 16px favicon"
+   },
+   {
+    "file": "flat.svg",
+    "style": "Flat vector"
+   },
+   {
+    "file": "lowpoly.svg",
+    "style": "Low-poly geometric"
+   }
+  ]
+ }
+]/*END*/;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src = (m, f) => `assets/mascots/${encodeURIComponent(m.slug)}/${encodeURIComponent(f)}`;
+const pick = (m, f) => (m.styles || []).find(s => s.file === f);
+const sig = m => (m.styles || []).find(s => !['pixel.svg', 'pixel-16.svg', 'flat.svg'].includes(s.file));
+const main = document.getElementById('main');
+let state = {view: 'mascot', bg: 'light'};
+
+const tile = (m, s, label, sub) => `<figure class="tile"><div class="art"><img src="${src(m, s.file)}" alt="${esc(m.name)}, ${esc(s.style)}"></div>` +
+  `<figcaption><span class="cap"><b>${esc(label)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>` +
+  `<span class="mini" aria-hidden="true"><img class="l" src="${src(m, s.file)}" alt=""><img class="d" src="${src(m, s.file)}" alt=""></span></figcaption></figure>`;
+
+const fav = (m, s) => `<div><p class="favlab">Favicon at 16, 32 and 48px</p><div class="fav">` +
+  ['l', 'd'].map(k => `<div class="${k}">${[16, 32, 48].map(n => `<img src="${src(m, s.file)}" width="${n}" height="${n}" alt="">`).join('')}</div>`).join('') +
+  `</div></div>`;
+
+const swatches = m => {
+  const cs = (m.palette || []).filter(c => /^#[0-9a-f]{3,8}$/i.test(c)).slice(0, 10);
+  return cs.length ? `<div class="sw" aria-label="Palette">${cs.map(c => `<i style="background:${c}" title="${c}"></i>`).join('')}</div>` : '';
+};
+
+const byMascot = () => MASCOTS.map(m => {
+  const f16 = pick(m, 'pixel-16.svg');
+  const big = (m.styles || []).filter(s => s.file !== 'pixel-16.svg');
+  return `<section class="m"><div class="mh"><div><h2>${esc(m.name)}</h2>${m.tagline ? `<p class="tag">${esc(m.tagline)}</p>` : ''}${m.concept ? `<p class="concept">${esc(m.concept)}</p>` : ''}${swatches(m)}</div>${f16 ? fav(m, f16) : ''}</div>` +
+    `<div class="grid">${big.map(s => tile(m, s, s.style)).join('')}</div></section>`;
+}).join('');
+
+const GROUPS = [
+  ['Pixel art', m => pick(m, 'pixel.svg'), false],
+  ['Flat vector', m => pick(m, 'flat.svg'), false],
+  ['Signature styles', sig, true],
+  ['Favicon, 16px pixel art', m => pick(m, 'pixel-16.svg'), false]
+];
+const byStyle = () => GROUPS.map(([g, get, showStyle]) => `<section class="m"><div class="mh"><div><h2>${g}</h2></div></div><div class="grid">` +
+  MASCOTS.map(m => { const s = get(m); return s ? tile(m, s, m.name, showStyle ? s.style : '') : ''; }).join('') + `</div></section>`).join('');
+
+const render = () => {
+  document.body.classList.toggle('dk', state.bg === 'dark');
+  for (const b of document.querySelectorAll('[data-k]')) b.setAttribute('aria-pressed', String(state[b.dataset.k] === b.dataset.v));
+  main.innerHTML = MASCOTS.length ? (state.view === 'style' ? byStyle() : byMascot()) : '<p class="empty">No mascots yet.</p>';
+  for (const i of main.querySelectorAll('.art img')) i.addEventListener('error', () => i.closest('.art').classList.add('miss'), {once: true});
+};
+
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]');
+  if (!b) return;
+  state[b.dataset.k] = b.dataset.v;
+  render();
+});
+
+const start = d => { state = Object.assign({view: 'mascot', bg: 'light'}, d && typeof d === 'object' ? d : {}); render(); };
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

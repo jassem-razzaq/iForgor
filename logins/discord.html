@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Discord login parody</title>
+<meta name="claude:search" content="A parody of the Discord login screen for iForgor, a website that helps you remember your real password. Looks like Discord's blurple sign-in with a dark card, a filled-in email, a password field and a QR panel, except the logo reads iForgor in the brand's rounded white logotype. Pressing Log In checks the typed password against Discord's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{min-height:100%;font:16px/1.4 "Noto Sans",system-ui,sans-serif;color:#F2F3F5;
+ background:
+  radial-gradient(60vw 60vw at 12% 18%, rgba(255,255,255,.10), transparent 60%),
+  radial-gradient(55vw 55vw at 88% 85%, rgba(0,0,0,.14), transparent 60%),
+  linear-gradient(160deg,#5865F2,#404EED);
+ display:flex;align-items:center;justify-content:center;padding:84px 16px 56px;position:relative;overflow-x:hidden}
+.brand{position:absolute;top:22px;left:26px;display:flex;align-items:center;gap:11px}
+.brand .dot{width:38px;height:38px;background:#fff;border-radius:11px;display:grid;place-items:center}
+.brand .dot span{font-family:"Quicksand",sans-serif;font-weight:700;font-size:26px;color:#5865F2;line-height:1}
+.brand .mark{font-family:"Quicksand",sans-serif;font-weight:700;font-size:30px;color:#fff;letter-spacing:.4px}
+.card{width:100%;max-width:784px;background:#313338;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.2);padding:32px;display:flex;gap:24px}
+.form{flex:1;min-width:0;max-width:413px;margin:0 auto}
+h1{font-size:24px;font-weight:600;color:#fff;margin:0 0 8px;text-align:center}
+.sub{color:#B5BAC1;margin:0 0 20px;text-align:center}
+.field{margin-bottom:18px}
+label{display:block;text-transform:uppercase;font-size:12px;font-weight:700;color:#B5BAC1;letter-spacing:.02em;margin:0 0 8px}
+label b{color:#F23F42;margin-left:4px;font-weight:700}
+input[type=text],input[type=password]{width:100%;height:42px;background:#1E1F22;border:1px solid #1E1F22;border-radius:3px;padding:10px;color:#DBDEE1;font-size:16px}
+input:focus{outline:none;border-color:#00A8FC}
+.link{color:#00A8FC;font-size:14px;text-decoration:none;background:none;border:none;padding:0;cursor:pointer;font-family:inherit}
+.link:hover{text-decoration:underline}
+.forgot{display:inline-block;margin:2px 0 0}
+.btn{width:100%;height:44px;margin-top:20px;background:#5865F2;color:#fff;border:none;border-radius:3px;font-size:16px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn:hover{background:#4752C4}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.reg{color:#949BA4;font-size:14px;margin:8px 0 0}
+.msg{font-size:14px;margin:14px 0 0;padding:11px 13px;border-radius:5px;line-height:1.45}
+.msg.err{background:rgba(242,63,66,.1);color:#FA777C}
+.msg.ok{background:rgba(59,165,93,.12);color:#3BA55D}
+.qr{width:232px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qrwrap{position:relative;width:176px;height:176px;background:#fff;border-radius:8px;padding:11px}
+.qrwrap svg{display:block;width:100%;height:100%}
+.qrbadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:42px;height:42px;background:#fff;border-radius:10px;display:grid;place-items:center;box-shadow:0 0 0 5px #fff}
+.qrbadge span{font-family:"Quicksand",sans-serif;font-weight:700;color:#5865F2;font-size:26px;line-height:1}
+.qr h2{font-size:20px;font-weight:700;color:#fff;margin:22px 0 7px}
+.qr p{font-size:14px;color:#B5BAC1;margin:0}
+.pfoot a{color:#fff;font-weight:600}
+.pfoot{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;line-height:1.5;color:rgba(255,255,255,.78);padding:0 16px}
+@media(max-width:720px){.card{max-width:480px;padding:26px}.qr{display:none}}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Discord. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<div class="brand"><span class="dot"><span>?</span></span><span class="mark">iForgor</span></div>
+
+<main class="card">
+  <form class="form" id="f" autocomplete="off" novalidate>
+    <h1>Welcome back!</h1>
+    <p class="sub">We're so excited to see you again!</p>
+    <div class="field">
+      <label for="email">Email or Phone Number <b aria-hidden="true">*</b></label>
+      <input id="email" type="text" value="you@iforgor.com" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+    </div>
+    <div class="field">
+      <label for="pw">Password <b aria-hidden="true">*</b></label>
+      <input id="pw" type="password" data-lpignore="true" data-1p-ignore autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
+      <button class="link forgot" type="button">Forgot your password?</button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    <button class="btn" type="submit">Log In</button>
+    <p class="reg">Need an account? <button class="link" type="button">Register</button></p>
+  </form>
+  <div class="qr">
+    <div class="qrwrap"><div id="qr"></div><div class="qrbadge"><span>?</span></div></div>
+    <h2>Log in with QR Code</h2>
+    <p>Scan this with the <b>iForgor</b> mobile app to log in instantly. Assuming you remember your PIN.</p>
+  </div>
+</main>
+
+<p class="pfoot">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Discord. <a href="../index.html">Back to iForgor</a></p>
+
+<script src="../assets/common-passwords.js"></script>
+<script>
+{
+  const N = 25, cell = 100 / N;
+  let seed = 20240607;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
+  const inCenter = (x, y) => x >= 9 && x <= 15 && y >= 9 && y <= 15;
+  let mods = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (inFinder(x, y) || inCenter(x, y)) continue;
+    if (rnd() > 0.46) mods += `<rect x="${(x * cell).toFixed(2)}" y="${(y * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}"/>`;
+  }
+  const finder = (ox, oy) => `<rect x="${ox * cell}" y="${oy * cell}" width="${7 * cell}" height="${7 * cell}"/><rect x="${(ox + 1) * cell}" y="${(oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#fff"/><rect x="${(ox + 2) * cell}" y="${(oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="#000"/>`;
+  const qr = document.getElementById('qr');
+  if (qr) qr.innerHTML = `<svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000">${mods}${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}</g></svg>`;
+
+  const check = p => {
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
+    return {ok: true, txt: '\u2713 Fits Discord\u2019s rules.'};
+  };
+  // end check
+
+  const f = document.getElementById('f'), pw = document.getElementById('pw'), msg = document.getElementById('msg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

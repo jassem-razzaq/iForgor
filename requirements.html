@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iForgor password requirements</title>
+<meta name="claude:search" content="Password requirements for 22 popular sites on iForgor, a website that helps you remember your real password. A searchable list of cards, grouped by category, each showing a site's rules such as minimum length or required characters, with links to check a password or practice that site's login. Royal and icy blue pixel-art look.">
+<meta name="description" content="Password requirements for Google, Apple, Netflix, Steam and 18 more sites, at a glance.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lede{font-size:18px;margin:0;max-width:34em}
+.find{max-width:420px;margin-top:22px}
+.find label{color:var(--ondeep)}
+.grp{margin-bottom:40px}
+.grp:last-child{margin-bottom:0}
+.grp h2{font-size:clamp(24px,2.6vw,30px);margin:0 0 14px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.req{display:flex;flex-direction:column;background:var(--card);border:3px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:5px 5px 0 var(--shadow);scroll-margin-top:16px}
+.req:target{outline:4px solid var(--orange);outline-offset:3px}
+.req h3{font-size:22px;margin:0 0 8px}
+.req ul{margin:0 0 12px;padding-left:20px}
+.req li{margin:3px 0}
+.req ul ul{margin:3px 0 0}
+.also{font-size:14px;color:var(--mute);margin:0 0 12px}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:15px}
+.links a{min-height:36px;display:inline-flex;align-items:center}
+#none{color:var(--mute);margin:0}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="36" height="36">iForgor</a>
+  <nav aria-label="Sections"><a href="index.html">Check a password</a><a href="requirements.html" aria-current="page">All requirements</a><a href="index.html#practice">Practice logins</a></nav>
+</div></header>
+
+<main>
+<section class="band deep"><div class="wrap">
+  <h1>Password requirements</h1>
+  <p class="lede">Every site's rules at a glance. No typing needed.</p>
+  <div class="find">
+    <label for="q">Find a site</label>
+    <input id="q" type="search" placeholder="Netflix, Steam…" autocomplete="off" spellcheck="false">
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div id="list"></div>
+  <p id="none" hidden>No site by that name yet.</p>
+</div></section>
+</main>
+
+<footer class="band foot deep"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30">iForgor</a>
+  <p>Sites change their rules without notice. If a site turns down a password this page lists as fine, the site wins.</p>
+</div></footer>
+
+<script src="assets/rules.js"></script>
+<script>
+{
+const {SITES, evalRule} = globalThis.IFORGOR;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lowerFirst = s => s[0].toLowerCase() + s.slice(1);
+const item = r => {
+  const e = evalRule(r, '');
+  return e.groups
+    ? `<li>${esc(e.label)}<ul>${e.groups.map(g => `<li>${esc(g.items.map((x, i) => i ? lowerFirst(x.label) : x.label).join(', '))}</li>`).join('')}</ul></li>`
+    : `<li>${esc(e.label)}</li>`;
+};
+const card = s => `<article class="req" id="${s.id}" data-name="${esc(s.name.toLowerCase())}">
+  <h3>${esc(s.name)}</h3>
+  <ul>${s.rules.map(item).join('')}</ul>
+  ${s.notes && !s.fake ? `<p class="also">Also checks: ${esc(s.notes.map(lowerFirst).join('; '))}</p>` : ''}
+  <div class="links"><a href="index.html#${s.id}">Check a password</a>${s.practice ? `<a href="${s.practice}">Practice login</a>` : ''}</div>
+</article>`;
+const groups = [...new Set(SITES.map(s => s.g))];
+const list = document.getElementById('list');
+list.innerHTML = groups.map(g => `<section class="grp"><h2>${esc(g)}</h2><div class="grid">${SITES.filter(s => s.g === g).map(card).join('')}</div></section>`).join('');
+
+const q = document.getElementById('q'), none = document.getElementById('none');
+q.addEventListener('input', () => {
+  const t = q.value.trim().toLowerCase();
+  let shown = 0;
+  for (const sec of list.querySelectorAll('.grp')) {
+    let n = 0;
+    for (const c of sec.querySelectorAll('.req')) { c.hidden = !!t && !c.dataset.name.includes(t); if (!c.hidden) n++; }
+    sec.hidden = n === 0; shown += n;
+  }
+  none.hidden = shown > 0;
+});
+// Cards are built by script, so jump to #site once they exist.
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* iForgor shared styles: colors, type, header, footer, form basics. */
+
+/* Light colors first, for browsers without light-dark() (older Safari, Chrome before 123). */
+:root{color-scheme:light;
+--bg:#eef5fb;--ink:#0e1a4a;--mute:#3d4c7c;--card:#ffffff;--field:#ffffff;--line:#0e1a4a;--shadow:#0e1a4a;
+--soft:#d3e3f4;--water:#bcd6ee;--deep:#2f4fb8;--ondeep:#f3f8fd;--ondeep2:#d6e4f7;--blue:#2f4fb8;
+--passbg:#dce8f8;--fail:#b23f0d;--failbg:#fde5d6;--warnbg:#fff3d4;--warn:#e8a317;
+--orange:#f28c28;--red:#e5622a;--gold:#ffc35c}
+@supports (color: light-dark(#000, #fff)){
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5fb,#0a1230);
+--ink:light-dark(#0e1a4a,#eef5fb);
+--mute:light-dark(#3d4c7c,#a9bfe0);
+--card:light-dark(#ffffff,#0e1a4a);
+--field:light-dark(#ffffff,#0a1230);
+--line:light-dark(#0e1a4a,#6f9bd6);
+--shadow:light-dark(#0e1a4a,#040920);
+--soft:light-dark(#d3e3f4,#22357a);
+--water:light-dark(#bcd6ee,#101b4d);
+--deep:light-dark(#2f4fb8,#1a2d7c);
+--ondeep2:light-dark(#d6e4f7,#b4c6ea);
+--blue:light-dark(#2f4fb8,#8fb3f0);
+--passbg:light-dark(#dce8f8,#18307a);
+--fail:light-dark(#b23f0d,#ff9a5c);
+--failbg:light-dark(#fde5d6,#3f1c0e);
+--warnbg:light-dark(#fff3d4,#3a2c08)}
+/* Preview hosts can force a theme with data-theme on the root. */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.deep :focus-visible{outline-color:var(--gold)}
+.deep .card :focus-visible{outline-color:var(--blue)}
+h1,h2,h3,.brand{font-family:"Pixelify Sans",Inter,system-ui,sans-serif;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+h1,h2{font-weight:700;line-height:1.05;margin:0 0 16px}
+h1{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:clamp(28px,3vw,40px)}
+h3{font-size:19px;font-weight:700;line-height:1.25;margin:0 0 6px}
+a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{padding-block:12px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:30px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1;min-height:44px}
+.brand img{width:36px;height:36px;image-rendering:pixelated}
+nav{display:flex;flex-wrap:wrap;gap:2px;margin-inline:-12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;color:var(--ink);font-weight:600;text-decoration:none}
+nav a:hover{background:var(--water)}
+nav a[aria-current=page]{background:var(--water)}
+
+.deep{background:var(--deep);color:var(--ondeep)}
+.water{background:var(--water)}
+
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+select,input:not([type=checkbox]){font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:3px solid var(--line);border-radius:4px;min-height:48px;width:100%;padding:8px 12px;appearance:none}
+button{font:inherit;font-weight:700;font-size:15px;min-height:48px;min-width:44px;padding:0 16px;border-radius:4px;border:3px solid var(--line);background:var(--orange);color:#0e1a4a;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+button:hover{background:var(--gold)}
+button:active{transform:translate(3px,3px);box-shadow:none}
+
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .brand{font-size:24px;color:var(--ondeep)}
+.foot .brand img{width:30px;height:30px}
+.foot p{margin:0;max-width:44em;color:var(--ondeep2);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

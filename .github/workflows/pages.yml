@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -r index.html requirements.html 404.html logins assets .nojekyll _site/
+          # Mascot drafts stay in the repo but are not part of the site
+          rm -rf _site/assets/mascots
+
+      - name: Strip preview-tool code
+        run: |
+          # The pages are also shown in the claude.ai artifact preview. Its hot-reload
+          # snippet and search meta tag do nothing on the live site, so drop them.
+          sed -i '/self\.claude?\.hot/d; /name="claude:search"/d' _site/*.html _site/logins/*.html
+          if grep -rlE 'self\.claude|claude:search' _site --include='*.html'; then
+            echo "Preview-tool code is still present in the files above" >&2
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

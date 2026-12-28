@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>Benchley the Sitter, flat vector</title>
+<defs>
+  <g id="body">
+    <circle cx="170" cy="86" r="50"/>
+    <path d="M146 130C146 116 196 116 198 132L202 182C202 190 196 194 188 194L156 194C148 194 144 188 144 180Z"/>
+    <rect x="112" y="166" width="72" height="26" rx="13"/>
+    <rect x="112" y="172" width="22" height="46" rx="11"/>
+    <ellipse cx="112" cy="214" rx="16" ry="8"/>
+    <path d="M165.7 148.2L105.7 135.2A8 8 0 0 0 102.3 150.8L162.3 163.8Z"/>
+    <circle cx="104" cy="143" r="10"/>
+  </g>
+  <g id="skullShape">
+    <circle cx="0" cy="-2" r="21"/>
+    <rect x="-12" y="8" width="24" height="18" rx="6"/>
+  </g>
+  <mask id="rim" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <use href="#body" fill="#fff"/>
+    <use href="#body" fill="#000" transform="translate(4 3.5)"/>
+  </mask>
+  <mask id="shade" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <use href="#body" fill="#fff"/>
+    <use href="#body" fill="#000" transform="translate(-8 -6)"/>
+  </mask>
+  <mask id="skShade" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80">
+    <use href="#skullShape" fill="#fff"/>
+    <use href="#skullShape" fill="#000" transform="translate(-5 -4)"/>
+  </mask>
+  <clipPath id="topClip"><rect x="18" y="150" width="114" height="12" rx="6"/></clipPath>
+  <clipPath id="mugClip"><rect x="56" y="120" width="28" height="30" rx="5"/></clipPath>
+</defs>
+<ellipse cx="132" cy="226" rx="102" ry="7" fill="#6f9bd6" opacity=".3"/>
+<!-- table -->
+<rect x="68" y="160" width="12" height="50" fill="#6f9bd6" stroke="#2f4fb8" stroke-width="3"/>
+<rect x="75" y="161.5" width="3.5" height="47" fill="#4c74c6"/>
+<rect x="44" y="207" width="60" height="10" rx="5" fill="#6f9bd6" stroke="#2f4fb8" stroke-width="3"/>
+<g clip-path="url(#topClip)">
+  <rect x="18" y="150" width="114" height="12" fill="#bcd6ee"/>
+  <rect x="18" y="157" width="114" height="5" fill="#8fb3e3"/>
+  <rect x="27" y="152" width="58" height="2.2" rx="1.1" fill="#eef5fb"/>
+</g>
+<rect x="18" y="150" width="114" height="12" rx="6" fill="none" stroke="#2f4fb8" stroke-width="3"/>
+<!-- mug -->
+<path d="M84 127h3a8.5 8.5 0 0 1 0 17h-3" fill="none" stroke="#6b3311" stroke-width="9" stroke-linecap="round"/>
+<path d="M84 127h3a8.5 8.5 0 0 1 0 17h-3" fill="none" stroke="#a8551b" stroke-width="4" stroke-linecap="round"/>
+<rect x="56" y="120" width="28" height="30" rx="5" fill="#a8551b"/>
+<g clip-path="url(#mugClip)">
+  <rect x="75" y="118" width="12" height="34" fill="#8a4213"/>
+  <rect x="56" y="120" width="28" height="4" fill="#6b3311" opacity=".55"/>
+</g>
+<rect x="61" y="127" width="4" height="16" rx="2" fill="#d99359"/>
+<rect x="56" y="120" width="28" height="30" rx="5" fill="none" stroke="#6b3311" stroke-width="3"/>
+<path d="M65 112c-5-7 5-11 0-18M76 110c-5-7 5-11 0-18" fill="none" stroke="#6f9bd6" stroke-width="3.5" stroke-linecap="round"/>
+<!-- bench seat -->
+<rect x="154" y="200" width="7" height="26" rx="2" fill="#2f4fb8"/>
+<rect x="196" y="200" width="7" height="26" rx="2" fill="#2f4fb8"/>
+<rect x="158" y="213" width="40" height="4" fill="#2f4fb8"/>
+<rect x="146" y="192" width="66" height="10" rx="5" fill="#6f9bd6" stroke="#2f4fb8" stroke-width="3"/>
+<!-- the sitter -->
+<use href="#body" fill="#2f4fb8" stroke="#2f4fb8" stroke-width="7" stroke-linejoin="round"/>
+<use href="#body" fill="#0e1a4a"/>
+<use href="#body" fill="#060c2c" mask="url(#shade)"/>
+<use href="#body" fill="#bcd6ee" mask="url(#rim)"/>
+<ellipse cx="145" cy="59" rx="10" ry="5" fill="#2a3f94" transform="rotate(-38 145 59)"/>
+<circle cx="157" cy="47" r="2.6" fill="#2a3f94"/>
+<ellipse cx="151" cy="98" rx="5.5" ry="7.5" fill="#eef5fb"/>
+<ellipse cx="179" cy="98" rx="5.5" ry="7.5" fill="#eef5fb"/>
+<!-- thought trail + skull -->
+<circle cx="114" cy="69" r="4" fill="#bcd6ee" stroke="#2f4fb8" stroke-width="2.5"/>
+<circle cx="99" cy="59" r="6" fill="#bcd6ee" stroke="#2f4fb8" stroke-width="2.5"/>
+<g transform="translate(62 50) rotate(-12)">
+    
+    <use href="#skullShape" fill="#0e1a4a" stroke="#0e1a4a" stroke-width="7" stroke-linejoin="round"/>
+    <use href="#skullShape" fill="#f3eee2"/>
+    <use href="#skullShape" fill="#d9d0bb" mask="url(#skShade)"/>
+    <ellipse cx="-8" cy="1" rx="6" ry="7" fill="#0e1a4a"/>
+    <ellipse cx="8" cy="1" rx="6" ry="7" fill="#0e1a4a"/>
+    <path d="M0 9.5L-3.2 15H3.2Z" fill="#0e1a4a" stroke="#0e1a4a" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-5 18.5V24M0 18.5V24M5 18.5V24" stroke="#0e1a4a" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="-9" cy="-14" rx="4.5" ry="2.6" fill="#fff" transform="rotate(-25 -9 -14)" opacity=".9"/>
+  </g>
+</svg>

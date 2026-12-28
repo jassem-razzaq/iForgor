@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>X login parody</title>
+<meta name="claude:search" content="A parody of the X (formerly Twitter) login screen for iForgor, a website that helps you remember your real password. Looks like X's dark login dialog on a dimmed backdrop, with a greyed-out email field, a password field with an eye toggle and a big white Log in pill, except the logo spot reads iForgor in heavy white type. Pressing Log in checks the typed password against X's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#000;color:#e7e9ea;font:15px/20px "TwitterChirp",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mask{position:fixed;inset:0;background:rgba(91,112,131,.4);display:flex;align-items:center;justify-content:center;overflow:auto}
+.modal{width:600px;max-width:calc(100vw - 32px);height:650px;min-height:400px;max-height:90vh;background:#000;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;height:53px;padding:0 16px;display:flex;align-items:center}
+.close{width:36px;height:36px;margin-left:-4px;border:0;border-radius:50%;background:transparent;color:#eff3f4;display:grid;place-items:center;cursor:pointer;padding:0}
+.close:hover{background:rgba(239,243,244,.1)}
+.close svg{width:20px;height:20px}
+.wordmark{flex:1;text-align:center;font-family:Inter,"TwitterChirp",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:29px;line-height:1;letter-spacing:-.045em;color:#e7e9ea;user-select:none}
+.bar .sp{width:36px;flex:none}
+form{flex:1;display:flex;flex-direction:column;overflow-y:auto;min-height:0}
+.body{flex:1;padding:0 80px}
+h1{font-size:31px;line-height:36px;font-weight:800;color:#e7e9ea;margin:20px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word}
+.field{position:relative;margin:12px 0 0;border:1px solid #333639;border-radius:4px;height:58px;transition:border-color .1s}
+.field input{position:absolute;left:0;right:0;bottom:0;width:100%;height:38px;border:0;background:transparent;color:#e7e9ea;font:inherit;font-size:17px;line-height:24px;padding:0 8px 8px;outline:none}
+.field label{position:absolute;left:8px;top:16px;font-size:17px;line-height:24px;color:#71767b;pointer-events:none;transition:top .12s,font-size .12s,color .12s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:7px;font-size:13px;line-height:16px}
+.field:focus-within{border-color:#1d9bf0;box-shadow:0 0 0 1px #1d9bf0}
+.field:focus-within label{color:#1d9bf0}
+.field.off{background:#16181c;border-color:#16181c}
+.field.off input{color:#71767b;-webkit-text-fill-color:#71767b;opacity:1;cursor:default}
+.field.pw input{padding-right:48px}
+.field.bad{border-color:#f4212e;box-shadow:none}
+.field.bad label,.field.bad:focus-within label{color:#f4212e}
+.field.bad:focus-within{border-color:#f4212e;box-shadow:0 0 0 1px #f4212e}
+.field.good{border-color:#00ba7c}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#e7e9ea;display:grid;place-items:center;cursor:pointer;padding:0}
+.eye:hover{background:rgba(239,243,244,.1)}
+.eye svg{width:20px;height:20px}
+.msg{font-size:13px;line-height:16px;margin:6px 8px 0;overflow-wrap:break-word}
+.msg.err{color:#f4212e}
+.msg.ok{color:#00ba7c}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#1d9bf0;cursor:pointer;border-radius:2px}
+.lnk:hover{text-decoration:underline}
+.forgot{font-size:13px;line-height:16px;margin:8px 0 0 8px}
+.foot{flex:none;padding:24px 80px 24px}
+.login{display:block;width:100%;height:52px;border:0;border-radius:9999px;background:#eff3f4;color:#0f1419;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin:0 0 24px;transition:background .15s}
+.login:hover{background:#d7dbdc}
+.login:active{background:#bfc3c4}
+.signup{color:#71767b;margin:0 0 14px}
+.legal{font-size:13px;line-height:16px;color:#71767b;margin:0}
+.legal a{color:#1d9bf0;text-decoration:none}
+.legal a:hover{text-decoration:underline}
+.close:focus-visible,.eye:focus-visible,.lnk:focus-visible,.legal a:focus-visible{outline:2px solid #1d9bf0;outline-offset:2px}
+.login:focus-visible{outline:none;box-shadow:0 0 0 2px #000,0 0 0 4px #1d9bf0}
+@media(max-width:702px){
+  .mask{background:#000;align-items:stretch}
+  .modal{width:100%;max-width:none;height:auto;min-height:100%;max-height:none;border-radius:0}
+  .body,.foot{padding-left:32px;padding-right:32px}
+  h1{font-size:28px;line-height:32px}
+}
+@media(max-width:360px){.body,.foot{padding-left:20px;padding-right:20px}}
+@media(max-height:460px) and (min-width:703px){.modal{height:auto;max-height:none;margin:16px 0}.mask{align-items:flex-start}}
+/* start below the iForgor practice banner */
+.mask{top:var(--iforgor-banner,0px)}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real X. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<main class="mask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <div class="bar">
+      <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="wordmark">iForgor</div>
+      <span class="sp"></span>
+    </div>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="body">
+        <h1 id="ttl">Enter your password</h1>
+        <div class="field off">
+          <input id="email" type="text" value="you@iforgor.com" placeholder=" " disabled autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+          <label for="email">Email</label>
+        </div>
+        <div class="field pw" id="pwbox">
+          <input id="pw" type="password" placeholder=" " autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore autocomplete="off" autocorrect="off" data-bwignore data-form-type="other">
+          <label for="pw">Password</label>
+          <button class="eye" id="eye" type="button" aria-label="Reveal password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path id="slash" d="M4 4l16 16" hidden/></g></svg>
+          </button>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+        <button class="lnk forgot" type="button">Forgot password?</button>
+      </div>
+      <div class="foot">
+        <button class="login" type="submit">Log in</button>
+        <p class="signup">Don't have an account? <button class="lnk" type="button">Sign up</button></p>
+        <p class="legal">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with X. <a href="../index.html">Back to iForgor</a></p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="../assets/common-passwords.js"></script>
+<script>
+{
+  const ruleCheck = p => {
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    return {ok: true, txt: '\u2713 Fits X\u2019s rules.'};
+  };
+  const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };
+  // end check
+
+  const pw = document.getElementById('pw'), box = document.getElementById('pwbox'), msg = document.getElementById('msg');
+  const eye = document.getElementById('eye'), slash = document.getElementById('slash');
+  eye.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Reveal password');
+    slash.toggleAttribute('hidden', !show);
+  });
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    box.classList.toggle('bad', !r.ok); box.classList.toggle('good', r.ok);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

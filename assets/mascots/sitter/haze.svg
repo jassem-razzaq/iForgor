@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>Benchley the Sitter, dreamy haze</title>
+<defs>
+  <g id="body">
+    <circle cx="170" cy="86" r="50"/>
+    <path d="M146 130C146 116 196 116 198 132L202 182C202 190 196 194 188 194L156 194C148 194 144 188 144 180Z"/>
+    <rect x="112" y="166" width="72" height="26" rx="13"/>
+    <rect x="112" y="172" width="22" height="46" rx="11"/>
+    <ellipse cx="112" cy="214" rx="16" ry="8"/>
+    <path d="M165.7 148.2L105.7 135.2A8 8 0 0 0 102.3 150.8L162.3 163.8Z"/>
+    <circle cx="104" cy="143" r="10"/>
+  </g>
+  <g id="skullShape">
+    <circle cx="0" cy="-2" r="21"/>
+    <rect x="-12" y="8" width="24" height="18" rx="6"/>
+  </g>
+  <mask id="rim" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <use href="#body" fill="#fff"/>
+    <use href="#body" fill="#000" transform="translate(4.5 4)"/>
+  </mask>
+  <mask id="shade" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <use href="#body" fill="#fff"/>
+    <use href="#body" fill="#000" transform="translate(-7 -5)"/>
+  </mask>
+  <mask id="skShade" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80">
+    <use href="#skullShape" fill="#fff"/>
+    <use href="#skullShape" fill="#000" transform="translate(-5 -4)"/>
+  </mask>
+  <radialGradient id="bg" cx=".44" cy=".4" r=".62">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".5" stop-color="#f1f7fc"/>
+    <stop offset=".82" stop-color="#d3e4f5"/>
+    <stop offset="1" stop-color="#b7d1ec"/>
+  </radialGradient>
+  <filter id="edge" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><feGaussianBlur stdDeviation="4.5"/></filter>
+  <filter id="halo" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="mist" filterUnits="userSpaceOnUse" x="-20" y="-20" width="296" height="296"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="leak" filterUnits="userSpaceOnUse" x="-40" y="-40" width="336" height="336"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="bloom" filterUnits="userSpaceOnUse" x="-40" y="-40" width="336" height="336"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="bloomWide" filterUnits="userSpaceOnUse" x="-60" y="-60" width="376" height="376"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="softGlow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="376" height="376"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="faint" filterUnits="userSpaceOnUse" x="-20" y="-20" width="296" height="296"><feGaussianBlur stdDeviation=".6"/></filter>
+  <clipPath id="disc"><circle cx="128" cy="128" r="106"/></clipPath>
+  <clipPath id="topClip"><rect x="18" y="150" width="114" height="12" rx="6"/></clipPath>
+</defs>
+<!-- bleached backdrop -->
+<circle cx="128" cy="128" r="117" fill="#bcd6ee" opacity=".45" filter="url(#halo)"/>
+<circle cx="128" cy="128" r="112" fill="url(#bg)" filter="url(#edge)"/>
+<g clip-path="url(#disc)">
+  <g filter="url(#mist)" opacity=".75">
+    <path d="M10 84Q70 74 128 80T250 78" fill="none" stroke="#c4daf0" stroke-width="5" stroke-linecap="round"/>
+    <rect x="6" y="98" width="244" height="7" rx="3.5" fill="#b4cdeb"/>
+    <g fill="#c2d8ef">
+      <rect x="14" y="105" width="6" height="44"/><rect x="34" y="105" width="6" height="44"/><rect x="54" y="105" width="6" height="44"/>
+      <rect x="74" y="105" width="6" height="44"/><rect x="94" y="105" width="6" height="44"/><rect x="114" y="105" width="6" height="44"/>
+      <rect x="134" y="105" width="6" height="44"/><rect x="154" y="105" width="6" height="44"/><rect x="174" y="105" width="6" height="44"/>
+      <rect x="194" y="105" width="6" height="44"/><rect x="214" y="105" width="6" height="44"/><rect x="234" y="105" width="6" height="44"/>
+    </g>
+    <rect x="6" y="146" width="244" height="6" rx="3" fill="#b4cdeb"/>
+  </g>
+  <ellipse cx="72" cy="62" rx="74" ry="52" fill="#fff" opacity=".85" filter="url(#leak)"/>
+</g>
+<g transform="translate(128 132) scale(.86) translate(-128 -128)">
+  <ellipse cx="134" cy="226" rx="96" ry="9" fill="#2f4fb8" opacity=".22" filter="url(#mist)"/>
+  <!-- washed table, bottles, mug -->
+  <g filter="url(#faint)">
+    <rect x="68" y="160" width="12" height="50" fill="#b3cbea"/>
+    <rect x="44" y="207" width="60" height="10" rx="5" fill="#a9c4e8"/>
+    <g clip-path="url(#topClip)">
+      <rect x="18" y="150" width="114" height="12" fill="#e3eef9"/>
+      <rect x="18" y="157" width="114" height="5" fill="#b9d0ee"/>
+    </g>
+    <rect x="18" y="150" width="114" height="12" rx="6" fill="none" stroke="#9fbde6" stroke-width="2"/>
+    <rect x="33" y="108" width="5" height="12" rx="1.5" fill="#6f9bd6"/>
+    <rect x="30" y="118" width="11" height="32" rx="3.5" fill="#6f9bd6"/>
+    <rect x="46" y="112" width="5" height="10" rx="1.5" fill="#3e62c4"/>
+    <rect x="43" y="120" width="11" height="30" rx="3.5" fill="#3e62c4"/>
+    <rect x="32.5" y="122" width="2.5" height="22" rx="1.2" fill="#e6f0fb"/>
+    <rect x="45.5" y="124" width="2.5" height="20" rx="1.2" fill="#cfe0f6"/>
+    <path d="M84 127h3a8.5 8.5 0 0 1 0 17h-3" fill="none" stroke="#a8c3e7" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M84 127h3a8.5 8.5 0 0 1 0 17h-3" fill="none" stroke="#fbfdff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="56" y="120" width="28" height="30" rx="5" fill="#fbfdff" stroke="#a8c3e7" stroke-width="2.5"/>
+    <rect x="74" y="122" width="8" height="26" rx="3" fill="#dde9f7"/>
+    <path d="M65 112c-5-7 5-11 0-18M76 110c-5-7 5-11 0-18" fill="none" stroke="#9fbde6" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    <rect x="154" y="200" width="7" height="26" rx="2" fill="#8fb0e0"/>
+    <rect x="196" y="200" width="7" height="26" rx="2" fill="#8fb0e0"/>
+    <rect x="158" y="213" width="40" height="4" fill="#8fb0e0"/>
+    <rect x="146" y="192" width="66" height="10" rx="5" fill="#a9c4e8"/>
+  </g>
+  <!-- bloom around the silhouette -->
+  <use href="#body" fill="#6f9bd6" filter="url(#bloomWide)"/>
+  <use href="#body" fill="#4a72d0" filter="url(#bloomWide)" opacity=".6"/>
+  <use href="#body" fill="#2f4fb8" filter="url(#bloom)"/>
+  <!-- the sitter, lifted shadows -->
+  <use href="#body" fill="#1a2a66"/>
+  <use href="#body" fill="#111d52" mask="url(#shade)"/>
+  <use href="#body" fill="#e4effa" mask="url(#rim)"/>
+  <ellipse cx="145" cy="59" rx="10" ry="5" fill="#34509e" transform="rotate(-38 145 59)"/>
+  <circle cx="157" cy="47" r="2.6" fill="#34509e"/>
+  <ellipse cx="151" cy="98" rx="7" ry="9" fill="#cfe2f7" opacity=".6" filter="url(#faint)"/>
+  <ellipse cx="179" cy="98" rx="7" ry="9" fill="#cfe2f7" opacity=".6" filter="url(#faint)"/>
+  <ellipse cx="151" cy="98" rx="5.5" ry="7.5" fill="#f7fbff"/>
+  <ellipse cx="179" cy="98" rx="5.5" ry="7.5" fill="#f7fbff"/>
+  <!-- thought trail + skull -->
+  <circle cx="114" cy="69" r="4" fill="#fbfdff" stroke="#8fb0e0" stroke-width="2"/>
+  <circle cx="99" cy="59" r="6" fill="#fbfdff" stroke="#8fb0e0" stroke-width="2"/>
+  <g transform="translate(62 50) rotate(-12)">
+    <circle cx="0" cy="4" r="32" fill="#fff" opacity=".95" filter="url(#softGlow)"/>
+    <use href="#skullShape" fill="#22336f" stroke="#22336f" stroke-width="7" stroke-linejoin="round"/>
+    <use href="#skullShape" fill="#fbf8f0"/>
+    <use href="#skullShape" fill="#e2dccd" mask="url(#skShade)"/>
+    <ellipse cx="-8" cy="1" rx="6" ry="7" fill="#22336f"/>
+    <ellipse cx="8" cy="1" rx="6" ry="7" fill="#22336f"/>
+    <path d="M0 9.5L-3.2 15H3.2Z" fill="#22336f" stroke="#22336f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-5 18.5V24M0 18.5V24M5 18.5V24" stroke="#22336f" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="-9" cy="-14" rx="4.5" ry="2.6" fill="#fff" transform="rotate(-25 -9 -14)" opacity=".9"/>
+  </g>
+</g>
+</svg>

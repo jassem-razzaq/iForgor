@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iForgor password checker</title>
+<meta name="claude:search" content="iForgor, a password checker that helps you remember your real password. Pick a website such as Google, Apple, Netflix or Nintendo, type the password you think you used, and see live which of that site's requirements it meets, plus a separate warning if it is a common or leaked password, a page listing every site's requirements, and practice login pages for 22 sites. Royal and icy blue pixel-art look with Goldie, a pixel goldfish mascot, and goldfish-orange accents.">
+<meta name="description" content="Forgot your password? Pick the site, type your guess, and see which of its password rules it breaks. Checks run in your browser.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero .wrap{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "card" "cant"}
+.intro{grid-area:intro}.card{grid-area:card}.cant{grid-area:cant}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"intro card" "cant card";column-gap:clamp(24px,4vw,56px);row-gap:24px;align-items:start}.intro{align-self:end}}
+.goldie{display:block;width:clamp(96px,13vw,168px);height:auto;image-rendering:pixelated;margin:0 0 18px;animation:bob 1.6s steps(1,end) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lede{font-size:18px;max-width:30em;margin:0 0 8px}
+.priv{font-size:15px;max-width:34em;margin:0;color:var(--ondeep2)}
+.cant{padding:14px 18px;border:2px dashed color-mix(in srgb,var(--ondeep) 50%,transparent);border-radius:6px;max-width:32em}
+.cant h2{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:700;line-height:1.3;margin:0 0 6px}
+.cant ul{margin:0;padding-left:20px;color:var(--ondeep2);font-size:15px}
+
+.card{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:6px;padding:clamp(18px,2.6vw,28px);box-shadow:8px 8px 0 var(--shadow)}
+.lrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.lrow a{font-size:14px;font-weight:600}
+select{padding-right:44px;cursor:pointer}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.field{margin-bottom:18px}
+.pwrow{display:flex;gap:10px}
+.pwrow input{font-family:"JetBrains Mono",ui-monospace,monospace;flex:1}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;font-size:14px;color:var(--mute);margin-top:6px}
+.reqh{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;margin:0 0 4px}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:2px solid var(--soft)}
+.ic{width:24px;height:24px;border-radius:3px;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1;border:2px solid var(--soft);margin-top:1px}
+li.idle>.ic{border:0}
+li.idle>.ic::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--line)}
+li.ok>.ic{background:var(--blue);border-color:var(--blue);color:var(--card)}
+li.bad>.ic{background:var(--red);border-color:var(--red);color:#fff}
+.hint{font-size:14px;color:var(--mute)}
+.rules .sub{margin-top:4px}
+.sub li{border:0;padding:4px 0;grid-template-columns:22px minmax(0,1fr);font-size:15px}
+.sub .ic{width:20px;height:20px;font-size:11px}
+.verdict{border-radius:4px;padding:14px 16px;margin:14px 0 0;font-family:"Pixelify Sans",Inter,sans-serif;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.15}
+.verdict small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.verdict.ok{background:var(--passbg);color:var(--blue)}
+.verdict.bad{background:var(--failbg);color:var(--fail)}
+.leakbox{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin:12px 0 0;padding:12px 14px;border-radius:4px;border:2px solid var(--soft);font-size:15px;line-height:1.45}
+.lic{width:24px;height:24px;border-radius:3px;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;background:var(--soft);color:var(--ink)}
+.leakbox.warn{background:var(--warnbg);border-color:var(--warn)}
+.leakbox.warn .lic{background:var(--warn);color:#0e1a4a}
+.leakbox.clean .lic{background:var(--blue);color:var(--card)}
+.how{margin:6px 0 0;color:var(--mute);font-size:13px}
+.notes{margin-top:14px;font-size:15px;color:var(--mute)}
+.notes ul{margin:0;padding-left:20px}
+.notes h3{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.cta{display:flex;align-items:center;justify-content:center;margin-top:18px;min-height:58px;padding:10px 18px;border:3px solid var(--line);border-radius:4px;background:var(--orange);color:#0e1a4a;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(17px,1.9vw,19px);line-height:1.25;text-align:center;text-decoration:none;box-shadow:4px 4px 0 var(--shadow)}
+.cta:hover{background:var(--gold)}
+.cta:active{transform:translate(4px,4px);box-shadow:none}
+
+.lead2{margin:-6px 0 22px;font-size:17px}
+.pgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.pcard{display:grid;gap:4px;align-content:start;background:var(--card);color:var(--ink);text-decoration:none;border:3px solid var(--line);border-radius:6px;padding:14px;box-shadow:6px 6px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
+.pcard b{font-family:"Pixelify Sans",Inter,sans-serif;font-variant-ligatures:none;font-size:21px;font-weight:700;margin-top:10px}
+.thumb{display:grid;place-items:center;height:124px;border-radius:4px;border:2px solid var(--line);overflow:hidden;background:var(--pb)}
+.mock{width:var(--pmw,60%);justify-self:var(--pmj,center);margin-inline:var(--pmm,0);display:grid;gap:7px;padding:12px;border-radius:var(--pcr,6px);background:var(--pc);border:1.5px solid var(--pe,transparent);box-shadow:var(--ps,none)}
+.mock i{display:block}
+.mock .tl{height:var(--pth,7px);width:var(--ptw,45%);justify-self:var(--pta,center);border-radius:2px;background:var(--pt)}
+.mock .ln{height:12px;border-radius:var(--plr,2px);background:var(--pl);border:1.5px solid transparent;border-color:var(--ple,transparent)}
+.mock .btn{height:var(--pnh,12px);width:var(--pnw,100%);justify-self:var(--pna,stretch);border-radius:var(--pnr,2px);background:var(--pn)}
+@media(prefers-reduced-motion:reduce){.goldie{animation:none}.pcard{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <a class="brand" href="#checker"><img src="assets/favicon.svg" alt="" width="36" height="36">iForgor</a>
+  <nav aria-label="Sections"><a href="#checker">Check a password</a><a href="requirements.html">All requirements</a><a href="#practice">Practice logins</a></nav>
+</div></header>
+
+<main>
+<section class="band hero deep"><div class="wrap">
+  <div class="intro">
+    <img class="goldie" src="assets/goldie.svg" alt="Goldie, the iForgor goldfish, staring blankly in its bowl" width="168" height="168">
+    <h1>Forgor your password? Let's try to rember 🗿</h1>
+    <p class="lede">Pick the site, type your guess, see which rules it breaks.</p>
+    <p class="priv">Your password never leaves your browser.</p>
+  </div>
+  <div class="card" id="checker">
+    <div class="field">
+      <div class="lrow"><label for="site">Website</label><a href="requirements.html">Every site's requirements</a></div>
+      <div class="sel"><select id="site"></select></div>
+    </div>
+    <div class="field">
+      <label for="pw">Your password guess</label>
+      <div class="pwrow">
+        <input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+        <button id="show" type="button" aria-pressed="false" aria-controls="pw">Show</button>
+      </div>
+      <div class="meta"><span id="count">0 characters</span><span>Press Enter to check for leaks</span></div>
+    </div>
+    <h3 class="reqh" id="reqh">Requirements</h3>
+    <ul class="rules" id="rules"></ul>
+    <div class="verdict" id="verdict" aria-live="polite" hidden></div>
+    <div class="leakbox" id="leakbox" role="status" aria-live="polite" hidden></div>
+    <p class="how" id="how" hidden>Only the first 5 characters of a SHA-1 hash of your guess are sent to <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Have I Been Pwned</a>, never your password.</p>
+    <div class="notes" id="notes"></div>
+    <a class="cta" id="cta" href="#practice">Rember it on a login page →</a>
+  </div>
+  <div class="cant">
+    <h2>What this page can't check</h2>
+    <ul>
+      <li>Whether it contains your username, email or birthday</li>
+      <li>Whether you've used it on that account before</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band water" id="practice"><div class="wrap">
+  <h2>Practice the login</h2>
+  <p class="lead2">Simulate the real sign-in screen for maximum brain rember activity.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+</main>
+
+<footer class="band foot deep"><div class="wrap">
+  <a class="brand" href="#checker"><img src="assets/favicon.svg" alt="" width="30" height="30">iForgor</a>
+  <p>Sites change their rules without notice. If a site turns down a password this page passes, the site wins.</p>
+</div></footer>
+
+<script src="assets/common-passwords.js"></script>
+<script src="assets/rules.js"></script>
+<script>
+{
+const {SITES, byId, evalRule, isCommon, len} = globalThis.IFORGOR;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lowerFirst = s => s[0].toLowerCase() + s.slice(1);
+const $ = i => document.getElementById(i);
+const sel = $('site'), pw = $('pw'), show = $('show'), reqh = $('reqh'), rulesEl = $('rules'), verdict = $('verdict'),
+      notesEl = $('notes'), cta = $('cta'), count = $('count'), leakBox = $('leakbox'), how = $('how');
+
+const groupNames = [...new Set(SITES.map(s => s.g))];
+sel.innerHTML = groupNames.map(g => `<optgroup label="${esc(g)}">${SITES.filter(s => s.g === g).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
+
+const LOOKS = {
+  amazon: {label:'Amazon sign-in', lines:1, pb:'#fff', pc:'#fff', pe:'#ddd', pcr:'8px', pt:'#0f1111', ptw:'32%', pta:'start', pl:'#fff', ple:'#888c8c', plr:'3px', pn:'#FFD814', pnr:'99px'},
+  apple: {label:'Apple sign-in', lines:1, pb:'#f5f5f7', pc:'#fff', pcr:'12px', ps:'0 3px 10px rgba(0,0,0,.1)', pt:'#1d1d1f', ptw:'42%', pth:'9px', pl:'#fff', ple:'#d2d2d7', plr:'5px', pn:'#0066cc', pnw:'46%', pna:'center', pnh:'5px'},
+  discord: {label:'Discord login', pb:'linear-gradient(160deg,#5865F2,#404EED)', pc:'#313338', pt:'#f2f3f5', ptw:'55%', pl:'#1e1f22', pn:'#5865F2'},
+  facebook: {label:'Facebook login', pb:'#f0f2f5', pc:'#fff', pcr:'8px', ps:'0 2px 8px rgba(0,0,0,.12)', pt:'#0866FF', ptw:'44%', pth:'9px', pl:'#fff', ple:'#dddfe2', plr:'5px', pn:'#0866FF', pnr:'5px'},
+  google: {label:'Google sign-in', lines:1, pb:'#fff', pc:'#fff', pe:'#dadce0', pcr:'8px', pt:'linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)', ptw:'40%', pl:'#fff', ple:'#dadce0', plr:'3px', pn:'#1a73e8', pnw:'38%', pna:'end', pnr:'3px'},
+  instagram: {label:'Instagram login', pb:'#fafafa', pc:'#fff', pe:'#dbdbdb', pcr:'2px', pt:'#262626', ptw:'48%', pth:'9px', pl:'#fafafa', ple:'#dbdbdb', plr:'3px', pn:'#0095f6', pnr:'6px'},
+  microsoft: {label:'Microsoft sign-in', lines:1, pb:'#f2f2f2', pc:'#fff', pcr:'0', ps:'0 2px 6px rgba(0,0,0,.2)', pt:'#737373', ptw:'34%', pta:'start', pl:'#fff', ple:'transparent transparent #666', plr:'0', pn:'#0067b8', pnw:'34%', pna:'end', pnr:'0'},
+  netflix: {label:'Netflix sign-in', pb:'#000 linear-gradient(110deg,#4a1515 0 14%,#152647 14% 27%,#3d3010 27% 40%,#10331f 40% 52%,#331035 52% 65%,#4a2f15 65% 78%,#15384a 78% 90%,#262626 90%)', pc:'rgba(0,0,0,.8)', pcr:'3px', pt:'#fff', ptw:'34%', pta:'start', pl:'rgba(40,40,40,.9)', ple:'#666', plr:'3px', pn:'#E50914', pnr:'3px'},
+  paypal: {label:'PayPal login', lines:1, pb:'#fff', pc:'#fff', pe:'#cbd2d6', pcr:'10px', pt:'linear-gradient(90deg,#003087 0 50%,#0079C1 50%)', ptw:'36%', pth:'9px', pl:'#fff', ple:'#9a9a9a', plr:'4px', pn:'#0070ba', pnr:'99px'},
+  reddit: {label:'Reddit login', pb:'#dae0e6', pc:'#fff', pcr:'12px', pt:'#1c1c1c', ptw:'30%', pta:'start', pl:'#eaedef', plr:'99px', pn:'#D93A00', pnr:'99px'},
+  spotify: {label:'Spotify login', pb:'linear-gradient(#2a2a2a,#000)', pc:'#121212', pcr:'6px', pt:'#fff', ptw:'56%', pth:'9px', pl:'#121212', ple:'#727272', plr:'3px', pn:'#1ED760', pnr:'99px'},
+  tiktok: {label:'TikTok login', pb:'#fff', pc:'#fff', pt:'#161823', ptw:'30%', pth:'9px', pl:'#f1f1f2', pn:'#FE2C55', pnr:'3px'},
+  twitch: {label:'Twitch login', pb:'#0e0e10', pc:'#18181b', pcr:'6px', pt:'#efeff1', ptw:'50%', pl:'#0e0e10', ple:'#53535f', plr:'4px', pn:'#9147ff', pnr:'4px'},
+  x: {label:'X login', pb:'#5b7083', pc:'#000', pcr:'12px', pt:'#e7e9ea', ptw:'52%', pta:'start', pth:'9px', pl:'#000', ple:'#333639', plr:'4px', pn:'#eff3f4', pnr:'99px'},
+  snapchat: {label:'Snapchat login', lines:1, pb:'#fff', pc:'#fff', pt:'#FFFC00', ptw:'24%', pth:'16px', pl:'#f2f2f2', plr:'8px', pn:'#0FADFF', pnr:'99px'},
+  'bank-of-america': {label:'Bank of America sign-in', pb:'#fff', pc:'#fff', pe:'#c7c7c7', pcr:'2px', pt:'#012169', ptw:'50%', pta:'start', pl:'#fff', ple:'#8a8a8a', pn:'#0052c2', pnw:'40%', pna:'start', pnr:'4px'},
+  steam: {label:'Steam sign-in', pb:'linear-gradient(#171a21 0 18%,#1b2838 18%)', pc:'#181a21', pcr:'3px', pt:'#1999ff', ptw:'50%', pta:'start', pth:'5px', pl:'#32353c', pn:'linear-gradient(90deg,#06bfff,#2d73ff)'},
+  'epic-games': {label:'Epic Games sign-in', pb:'#121212', pc:'#202024', pcr:'6px', pt:'#fff', ptw:'40%', pth:'9px', pl:'#2a2a2e', ple:'#3d3d42', plr:'4px', pn:'#26bbff', pnr:'4px'},
+  nintendo: {label:'Nintendo sign-in', pb:'linear-gradient(#e60012 0 16%,#f2f2f2 16%)', pc:'#fff', pcr:'8px', ps:'0 2px 8px rgba(0,0,0,.12)', pt:'#e60012', ptw:'38%', pth:'9px', pl:'#fff', ple:'#c8c8c8', plr:'6px', pn:'#e60012', pnr:'99px'},
+  roblox: {label:'Roblox login', pb:'#111216', pc:'transparent', pt:'#fff', ptw:'50%', pth:'9px', pl:'#191b1d', ple:'#3b3d41', plr:'8px', pn:'#fff', pnr:'8px'},
+  github: {label:'GitHub sign-in', pb:'#fff', pc:'#f6f8fa', pe:'#d1d9e0', pcr:'6px', pt:'#1f2328', ptw:'40%', pl:'#fff', ple:'#d1d9e0', plr:'6px', pn:'#1f883d', pnr:'6px'},
+  'riot-games': {label:'Riot Games sign-in', pb:'radial-gradient(circle at 72% 48%,#ffc35c 0 4%,#f28c28 9%,#1f8aa0 26%,#0b2a3a 52%,#06121f 80%)', pmw:'34%', pmj:'start', pmm:'6%', pc:'#fff', pcr:'3px', pt:'#EB0029', ptw:'70%', pth:'6px', pl:'#ededed', pn:'#D13639', pnw:'24%', pna:'center', pnh:'14px', pnr:'4px'},
+  'riot-client': {site:'riot-games', href:'logins/riot-client.html', label:'Riot Client sign-in', pb:'linear-gradient(#0a0a0a 0 10%,transparent 10%),radial-gradient(circle at 72% 52%,#ffc35c 0 4%,#f28c28 9%,#1f8aa0 26%,#0b2a3a 52%,#06121f 80%)', pmw:'30%', pmj:'start', pmm:'0', pc:'#fff', pcr:'0', pt:'#EB0029', ptw:'70%', pth:'6px', pl:'#ededed', pn:'#D13639', pnw:'26%', pna:'center', pnh:'14px', pnr:'4px'}
+};
+const lookVars = l => Object.entries(l).filter(([k]) => /^p[a-z]+$/.test(k)).map(([k, v]) => `--${k}:${v}`).join(';');
+$('pgrid').innerHTML = Object.entries(LOOKS)
+  .map(([k, l]) => ({l, s: byId.get(l.site || k), href: l.href || (byId.get(l.site || k) || {}).practice}))
+  .filter(o => o.s && o.href)
+  .sort((a, b) => a.l.label.localeCompare(b.l.label))
+  .map(({l, href}) => `<a class="pcard" href="${href}"><span class="thumb" aria-hidden="true" style="${lookVars(l)}"><span class="mock"><i class="tl"></i>${'<i class="ln"></i>'.repeat(l.lines || 2)}<i class="btn"></i></span></span><b>${esc(l.label)}</b></a>`)
+  .join('');
+
+const mark = st => st === 'ok' ? '✓' : st === 'bad' ? '✕' : '';
+const li = (res, st) => `<li class="${st}"><span class="ic" aria-hidden="true">${mark(st)}</span><span>${esc(res.label)}` +
+  (st === 'idle' ? '' : `<span class="sr">${st === 'ok' ? ', met' : ', not met'}</span>`) +
+  (res.hint && st !== 'idle' ? ` <span class="hint">(${esc(res.hint)})</span>` : '') +
+  (res.groups ? `<ul class="rules sub">${res.groups.map(g => li({label: g.items.map((x, i) => i ? lowerFirst(x.label) : x.label).join(', ')}, st === 'idle' ? 'idle' : g.ok ? 'ok' : 'bad')).join('')}</ul>` : '') +
+  `</span></li>`;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const article = name => /^([aeiou]|x\W)/i.test(name) ? 'an' : 'a';
+// Live regions are only rewritten when their text actually changes, so screen readers aren't flooded while typing.
+const setHTML = (el, html) => { if (el._html !== html) { el.innerHTML = html; el._html = html; } };
+
+// Leak check. It runs once you press Enter or leave the field, never while you type:
+// a lookup per pause would reveal the hash prefix of every partial value, and those chain back to the password.
+// Each lookup sends only the first 5 characters of the SHA-1 hash to Have I Been Pwned (k-anonymity).
+const ranges = new Map();
+const sha1 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+const pwnedCount = async p => {
+  const h = await sha1(p), pre = h.slice(0, 5), suf = h.slice(5);
+  if (!ranges.has(pre)) {
+    const r = await fetch('https://api.pwnedpasswords.com/range/' + pre, {headers: {'Add-Padding': 'true'}});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    ranges.set(pre, new Map((await r.text()).split('\n').map(l => l.trim().split(':')).map(([s, c]) => [s, +c])));
+  }
+  return ranges.get(pre).get(suf) || 0;
+};
+const setLeak = (cls, ic, body) => {
+  leakBox.className = 'leakbox ' + cls;
+  setHTML(leakBox, `<span class="lic" aria-hidden="true">${ic}</span><span>${body}</span>`);
+  leakBox.hidden = false;
+};
+const COMMON_MSG = '<b>One of the most common passwords.</b> If this is your real password, change it.';
+const showLocal = () => { if (pw.value && isCommon(pw.value)) setLeak('warn', '!', COMMON_MSG); else leakBox.hidden = true; };
+let checked = null, leakSeq = 0;
+const checkLeak = async () => {
+  const p = pw.value;
+  if (!p || p === checked) return;
+  checked = p;
+  const seq = ++leakSeq, stale = () => seq !== leakSeq || pw.value !== p;
+  setLeak('', '…', 'Checking known data breaches…');
+  how.hidden = false;
+  try {
+    const n = await pwnedCount(p);
+    if (stale()) return;
+    if (n) setLeak('warn', '!', `<b>Seen ${n.toLocaleString()} times in data breaches.</b> If this is your real password, change it.`);
+    else if (isCommon(p)) setLeak('warn', '!', COMMON_MSG);
+    else setLeak('clean', '✓', 'Not found in known data breaches.');
+  } catch (e) {
+    if (stale()) return;
+    if (isCommon(p)) setLeak('warn', '!', COMMON_MSG);
+    else setLeak('', '?', 'Couldn\u2019t reach the breach database right now.');
+  }
+};
+
+let cur = SITES[0];
+const render = () => {
+  const p = pw.value, idle = !p, res = cur.rules.map(r => evalRule(r, p)), n = res.length, bad = res.filter(r => !r.ok).length, name = esc(cur.name);
+  reqh.textContent = cur.fake ? 'Requirements' : `Requirements for ${cur.name}`;
+  rulesEl.innerHTML = res.map(r => li(r, idle ? 'idle' : r.ok ? 'ok' : 'bad')).join('');
+  verdict.hidden = idle;
+  if (!idle) {
+    verdict.className = 'verdict ' + (bad ? 'bad' : 'ok');
+    setHTML(verdict, bad ? `Doesn't fit the rules for ${name}<small>${bad} of ${plural(n, 'rule')} not met.</small>` : `Fits the rules for ${name}<small>All ${plural(n, 'rule')} met.</small>`);
+  }
+  notesEl.innerHTML = cur.notes && !cur.fake ? `<h3>${name} also checks</h3><ul>${cur.notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+  cta.hidden = !cur.practice;
+  if (cur.practice) { cta.href = cur.practice; cta.textContent = `Rember it on ${article(cur.name)} ${cur.name}-style login →`; }
+  count.textContent = plural(len(p), 'character');
+};
+
+const setSite = (id, save) => {
+  if (!byId.has(id)) return;
+  cur = byId.get(id); sel.value = id; render();
+  if (save) {
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    try { localStorage.setItem('forgor-site', id); } catch (e) {}
+  }
+};
+sel.addEventListener('change', () => setSite(sel.value, true));
+pw.addEventListener('input', () => { render(); leakSeq++; checked = null; how.hidden = true; showLocal(); });
+pw.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkLeak(); } });
+pw.addEventListener('blur', e => { if (e.relatedTarget !== show) checkLeak(); });
+show.addEventListener('click', () => {
+  const reveal = pw.type === 'password';
+  pw.type = reveal ? 'text' : 'password';
+  show.textContent = reveal ? 'Hide' : 'Show';
+  show.setAttribute('aria-pressed', String(reveal));
+  pw.focus();
+});
+addEventListener('hashchange', () => setSite(location.hash.slice(1)));
+
+let start = location.hash.slice(1);
+if (!byId.has(start)) { try { start = localStorage.getItem('forgor-site'); } catch (e) {} }
+setSite(byId.has(start) ? start : 'google');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

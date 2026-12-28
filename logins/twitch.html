@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Twitch login parody</title>
+<meta name="claude:search" content="A parody of the Twitch log in modal for iForgor, a website that helps you remember your real password. Looks like Twitch's dark modal over a dimmed stream directory, with Log In and Sign Up tabs, a filled-in username, a password field with an eye toggle and a purple Log In button, except the logo reads iforgor in Twitch-style chunky purple letters. Pressing Log In checks the typed password against Twitch's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;background:#0e0e10;color:#efeff1;font:14px/1.5 Inter,Roobert,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+.wm{display:inline-block;font-family:"Saira Semi Condensed",Impact,"Arial Narrow",sans-serif;font-weight:900;color:#9146FF;line-height:1;letter-spacing:-.01em;transform:skewX(-8deg)}
+
+/* page behind the modal */
+.top{height:50px;display:flex;align-items:center;gap:20px;padding:0 10px 0 16px;background:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);position:relative;z-index:2}
+.top .wm{font-size:26px;padding-bottom:2px}
+.top .nl{font-size:18px;font-weight:600}
+.srch{flex:1;max-width:400px;margin:0 auto;display:flex;height:36px}
+.srch span{flex:1;border:2px solid rgba(222,222,227,.35);border-right:0;border-radius:6px 0 0 6px;padding:0 10px;display:flex;align-items:center;color:#adadb8}
+.srch i{width:34px;border-radius:0 6px 6px 0;background:#2f2f35;display:grid;place-items:center}
+.ta{display:flex;gap:10px;align-items:center}
+.tb{height:30px;border:0;border-radius:6px;padding:0 10px;font-weight:600;font-size:13px;background:#2f2f35;color:#efeff1}
+.tb.p{background:#9147ff;color:#fff}
+.wrap{display:flex}
+.side{width:240px;flex:none;background:#1f1f23;height:calc(100vh - 50px);padding:10px}
+.side h4{margin:4px 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.side div{display:flex;align-items:center;gap:10px;height:42px}
+.side div i{width:30px;height:30px;border-radius:50%;flex:none}
+.side div b{flex:1;height:9px;border-radius:5px;background:#3a3a3d}
+.side div s{width:8px;height:8px;border-radius:50%;background:#eb0400}
+.dir{flex:1;padding:30px}
+.dir h2{margin:0 0 16px;font-size:18px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 10px}
+.card .th{aspect-ratio:16/9;position:relative}
+.card .th u{position:absolute;left:10px;top:10px;background:#eb0400;color:#fff;font-size:13px;font-weight:600;text-decoration:none;padding:0 5px;border-radius:4px}
+.card .in{display:flex;gap:10px;margin-top:10px}
+.card .in i{width:40px;height:40px;border-radius:50%;flex:none;background:#3a3a3d}
+.card .in div{flex:1}
+.card .in b{display:block;height:10px;border-radius:5px;background:#3a3a3d;margin:4px 0 9px}
+.card:nth-child(4n+1) .th{background:linear-gradient(135deg,#3b2a6d,#12324a)}
+.card:nth-child(4n+2) .th{background:linear-gradient(135deg,#5a2a2a,#24183d)}
+.card:nth-child(4n+3) .th{background:linear-gradient(135deg,#1d4a3a,#1a2340)}
+.card:nth-child(4n+4) .th{background:linear-gradient(135deg,#4a3a17,#3a1d3e)}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.66);display:flex;overflow-y:auto;padding:24px 16px}
+.modal{position:relative;margin:auto;width:100%;max-width:400px;background:#18181b;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 4px rgba(0,0,0,.5);padding:30px}
+.x{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:4px;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.x:hover{background:rgba(83,83,95,.48)}
+.head{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 22px}
+.head .wm{font-size:36px;padding-bottom:3px}
+h1{margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:20px}
+.tab{flex:1;height:36px;border:0;background:none;font-weight:600;font-size:14px;color:#efeff1;cursor:pointer;position:relative;border-radius:4px 4px 0 0}
+.tab:hover{color:#bf94ff}
+.tab.on{color:#bf94ff}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#a970ff}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+.box{position:relative}
+.box input{width:100%;height:36px;border:2px solid rgba(222,222,227,.32);border-radius:6px;background:#18181b;color:#efeff1;font:inherit;font-size:14px;padding:0 10px;transition:border-color .1s,background .1s}
+.box input:hover{border-color:rgba(222,222,227,.5)}
+.box input:focus{outline:none;border-color:#a970ff;background:#000}
+#pw{padding-right:40px}
+.eye{position:absolute;right:3px;top:3px;width:30px;height:30px;border:0;border-radius:4px;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;color:#efeff1}
+.eye:hover{background:rgba(83,83,95,.48)}
+.eye .off,.eye.on .onn{display:none}
+.eye.on .off{display:block}
+.field.bad input{border-color:#eb0400}
+.field.good input{border-color:#00f593}
+.msg{font-size:13px;line-height:1.4;margin:6px 0 0}
+.msg.err{color:#ff8280}
+.msg.ok{color:#00f593}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#bf94ff;cursor:pointer;border-radius:2px}
+.lnk:hover{color:#a970ff;text-decoration:underline}
+.trouble{font-size:13px;margin-top:8px}
+.go{width:100%;height:36px;border:0;border-radius:6px;background:#9147ff;color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin-top:8px}
+.go:hover{background:#772ce8}
+.go:active{background:#5c16c5}
+.alt{text-align:center;font-size:13px;margin:16px 0 0}
+.parody{text-align:center;font-size:12px;line-height:1.5;color:#adadb8;margin:20px 0 0}
+.parody a{color:#bf94ff;text-decoration:none}
+.parody a:hover{text-decoration:underline}
+.x:focus-visible,.tab:focus-visible,.eye:focus-visible,.lnk:focus-visible,.go:focus-visible,.parody a:focus-visible{outline:2px solid #a970ff;outline-offset:2px}
+
+@media(max-width:1000px){.side{display:none}}
+@media(max-width:720px){.srch,.top .nl{display:none}.ta{margin-left:auto}.dir{padding:20px 16px}}
+@media(max-width:480px){.modal{padding:26px 20px 24px}.head .wm{font-size:32px}h1{font-size:18px}.top .tb:not(.p){display:none}}
+/* start below the iForgor practice banner */
+.scrim{top:var(--iforgor-banner,0px)}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Twitch. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<div class="bg" inert aria-hidden="true">
+  <header class="top">
+    <span class="wm">iforgor</span>
+    <span class="nl">Following</span><span class="nl">Browse</span>
+    <div class="srch"><span>Search</span><i><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="#efeff1" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="#efeff1" stroke-width="2" stroke-linecap="round"/></svg></i></div>
+    <div class="ta"><button class="tb" type="button">Log In</button><button class="tb p" type="button">Sign Up</button></div>
+  </header>
+  <div class="wrap">
+    <aside class="side">
+      <h4>RECOMMENDED CHANNELS</h4>
+      <div><i style="background:#6441a5"></i><b></b><s></s></div>
+      <div><i style="background:#1f69ff"></i><b></b><s></s></div>
+      <div><i style="background:#00a3a3"></i><b></b><s></s></div>
+      <div><i style="background:#eb7a00"></i><b></b><s></s></div>
+      <div><i style="background:#c42c7c"></i><b></b><s></s></div>
+      <div><i style="background:#3a8f3e"></i><b></b><s></s></div>
+    </aside>
+    <main class="dir">
+      <h2>Live channels we think you'll like</h2>
+      <div class="grid">
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:85%"></b><b style="width:50%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:70%"></b><b style="width:40%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:90%"></b><b style="width:55%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:75%"></b><b style="width:35%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:65%"></b><b style="width:45%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:80%"></b><b style="width:50%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:88%"></b><b style="width:42%"></b></div></div></div>
+        <div class="card"><div class="th"><u>LIVE</u></div><div class="in"><i></i><div><b style="width:72%"></b><b style="width:38%"></b></div></div></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <button class="x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="#efeff1" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="head"><span class="wm" aria-hidden="true">iforgor</span><h1 id="ttl">Log in to iForgor</h1></div>
+    <div class="tabs">
+      <button class="tab on" type="button" aria-current="true">Log In</button>
+      <button class="tab" type="button">Sign Up</button>
+    </div>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="user">Username</label>
+        <div class="box"><input id="user" type="text" value="you_forgor" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore></div>
+      </div>
+      <div class="field" id="pwbox">
+        <label for="pw">Password</label>
+        <div class="box">
+          <input id="pw" type="password" data-lpignore="true" data-1p-ignore aria-describedby="msg" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
+          <button class="eye" id="eye" type="button" aria-label="Show password"><svg class="onn" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg><svg class="off" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/><path d="M3 17 17 3" stroke="#18181b" stroke-width="4"/><path d="M3 17 17 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+        <button class="lnk trouble" type="button">Trouble logging in?</button>
+      </div>
+      <button class="go" type="submit">Log In</button>
+    </form>
+    <p class="alt"><button class="lnk" type="button">Don't have an account? Sign up</button></p>
+    <p class="parody">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Twitch. <a href="../index.html">Back to iForgor</a></p>
+  </div>
+</div>
+
+<script>
+{
+  const check = p => {
+    const n = [...p].length;
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if (n < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if (n > 71) return {ok: false, txt: 'Password must be 71 characters or fewer.'};
+    return {ok: true, txt: '\u2713 Fits Twitch\u2019s rules.'};
+  };
+  // end check
+
+  const pw = document.getElementById('pw'), box = document.getElementById('pwbox'), msg = document.getElementById('msg'), eye = document.getElementById('eye');
+  eye.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.classList.toggle('on', show);
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    box.classList.toggle('bad', !r.ok); box.classList.toggle('good', r.ok);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

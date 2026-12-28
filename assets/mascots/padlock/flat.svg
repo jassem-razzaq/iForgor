@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Lockie, flat vector</title>
+  <defs>
+    <clipPath id="lk-body-clip">
+      <rect x="104" y="232" width="304" height="232" rx="72"/>
+    </clipPath>
+    <clipPath id="lk-shackle-clip">
+      <path d="M148 252V176a108 108 0 0 1 216 0v76h-48v-76a60 60 0 0 0-120 0v76z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="256" cy="488" rx="150" ry="13" fill="#0e1a4a" opacity=".16"/>
+
+  <!-- floating question mark -->
+  <g transform="rotate(-14 104 128)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M78 106q0-30 28-30t28 27q0 18-20 26q-10 4-10 18" stroke="#0e1a4a" stroke-width="30"/>
+    <path d="M78 106q0-30 28-30t28 27q0 18-20 26q-10 4-10 18" stroke="#d6127e" stroke-width="15"/>
+    <circle cx="104" cy="178" r="11" fill="#d6127e" stroke="#0e1a4a" stroke-width="8"/>
+  </g>
+
+  <!-- left arm, relaxed (behind body) -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M120 356c-30 10-40 34-30 58" stroke="#0e1a4a" stroke-width="36"/>
+    <path d="M120 356c-30 10-40 34-30 58" stroke="#6f9bd6" stroke-width="18"/>
+  </g>
+  <circle cx="90" cy="418" r="18" fill="#6f9bd6" stroke="#0e1a4a" stroke-width="9"/>
+
+  <!-- right arm, reaching up to scratch the shackle (behind body) -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M396 334c56-10 66-92 0-150" stroke="#0e1a4a" stroke-width="36"/>
+    <path d="M396 334c56-10 66-92 0-150" stroke="#6f9bd6" stroke-width="18"/>
+    <path d="M430 300c10-26 8-56-10-84" stroke="#2f4fb8" stroke-width="7"/>
+  </g>
+
+  <!-- feet -->
+  <ellipse cx="194" cy="466" rx="36" ry="22" fill="#2f4fb8" stroke="#0e1a4a" stroke-width="10"/>
+  <ellipse cx="318" cy="466" rx="36" ry="22" fill="#2f4fb8" stroke="#0e1a4a" stroke-width="10"/>
+
+  <!-- shackle -->
+  <path d="M148 252V176a108 108 0 0 1 216 0v76h-48v-76a60 60 0 0 0-120 0v76z" fill="#8d9bb0"/>
+  <g clip-path="url(#lk-shackle-clip)">
+    <path transform="translate(-9 -7)" d="M148 252V176a108 108 0 0 1 216 0v76h-48v-76a60 60 0 0 0-120 0v76z" fill="#d7dee8"/>
+  </g>
+  <path d="M163 238V178a93 93 0 0 1 52-84" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M148 252V176a108 108 0 0 1 216 0v76h-48v-76a60 60 0 0 0-120 0v76z" fill="none" stroke="#0e1a4a" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- body -->
+  <rect x="104" y="232" width="304" height="232" rx="72" fill="#2f4fb8"/>
+  <g clip-path="url(#lk-body-clip)">
+    <rect x="82" y="214" width="304" height="232" rx="72" fill="#6f9bd6"/>
+    <!-- shackle sockets -->
+    <rect x="146" y="226" width="52" height="18" rx="9" fill="#2f4fb8"/>
+    <rect x="314" y="226" width="52" height="18" rx="9" fill="#2f4fb8"/>
+  </g>
+  <path d="M128 334v-30a48 48 0 0 1 48-48h50" fill="none" stroke="#bcd6ee" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="128" cy="360" r="7" fill="#bcd6ee"/>
+  <rect x="104" y="232" width="304" height="232" rx="72" fill="none" stroke="#0e1a4a" stroke-width="10"/>
+
+  <!-- hand scratching the shackle, with scratch marks -->
+  <circle cx="384" cy="182" r="22" fill="#6f9bd6" stroke="#0e1a4a" stroke-width="9"/>
+  <g fill="#6f9bd6" stroke="#0e1a4a" stroke-width="7">
+    <circle cx="362" cy="200" r="10"/>
+    <circle cx="357" cy="184" r="10"/>
+    <circle cx="361" cy="167" r="10"/>
+  </g>
+  <path d="M374 166q5-6 12-6" fill="none" stroke="#bcd6ee" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#6f9bd6" stroke-width="8" stroke-linecap="round">
+    <path d="M410 140l14-16"/>
+    <path d="M386 126l2-22"/>
+    <path d="M424 168l22-6"/>
+  </g>
+
+  <!-- face: blank, dazed eyes -->
+  <ellipse cx="200" cy="306" rx="26" ry="30" fill="#ffffff" stroke="#0e1a4a" stroke-width="8"/>
+  <ellipse cx="312" cy="306" rx="26" ry="30" fill="#ffffff" stroke="#0e1a4a" stroke-width="8"/>
+  <circle cx="209" cy="298" r="8" fill="#0e1a4a"/>
+  <circle cx="318" cy="294" r="8" fill="#0e1a4a"/>
+
+  <!-- blush -->
+  <ellipse cx="156" cy="350" rx="19" ry="10" fill="#d6127e" opacity=".55"/>
+  <ellipse cx="356" cy="350" rx="19" ry="10" fill="#d6127e" opacity=".55"/>
+
+  <!-- wobbly mouth -->
+  <path d="M238 350q9-7 18 0t18 0" fill="none" stroke="#0e1a4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- skull keyhole -->
+  <g transform="translate(256 404)">
+    <path d="M-30 0a30 28 0 0 1 60 0c0 12-6 18-10 20v14q0 8-8 8h-24q-8 0-8-8v-14c-4-2-10-8-10-20z" fill="#f4efe1" stroke="#0e1a4a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-24-6a24 20 0 0 1 20-14" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="2" rx="8" ry="9" fill="#0e1a4a"/>
+    <ellipse cx="12" cy="2" rx="8" ry="9" fill="#0e1a4a"/>
+    <path d="M-3 12h6l5 28h-16z" fill="#0e1a4a"/>
+    <path d="M-13 32v8M13 32v8" stroke="#0e1a4a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

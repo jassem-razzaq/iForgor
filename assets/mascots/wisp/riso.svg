@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="320" height="320">
+  <title>Wisp, the Forgor ghost (risograph)</title>
+  <defs>
+    <path id="body" d="M40 104C40 60 72 28 112 28C152 28 184 60 184 104L188 172L158 172L158 200L128 200L128 180L96 180L96 192L66 192L66 170L36 170Z"/>
+    <path id="armL" d="M44 136L26 146"/>
+    <path id="armR" d="M176 128L208 140"/>
+    <path id="skull" d="M-16 18A16 16 0 0 1 16 18L16 25Q16 29 11 30L11 37Q11 41 7 41L-7 41Q-11 41 -11 37L-11 30Q-16 29 -16 25Z"/>
+    <path id="blade" d="M-5 38L5 38L5 62L15 62L15 70L5 70L5 74L13 74L13 84L-5 84Z"/>
+    <clipPath id="bodyClip"><use href="#body"/></clipPath>
+    <clipPath id="keyClip"><use href="#skull"/><use href="#blade"/></clipPath>
+
+    <!-- halftone screens: blue at 15deg, pink at 75deg -->
+    <pattern id="tint" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <circle cx="2.5" cy="2.5" r="0.5" fill="#3255a4"/>
+    </pattern>
+    <pattern id="mid" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <circle cx="2.5" cy="2.5" r="1.3" fill="#3255a4"/>
+    </pattern>
+    <pattern id="deep" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <circle cx="2.5" cy="2.5" r="2.05" fill="#3255a4"/>
+    </pattern>
+    <pattern id="pinkL" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+      <circle cx="3" cy="3" r="2.2" fill="#ff48b0"/>
+    </pattern>
+    <pattern id="pinkM" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+      <circle cx="3" cy="3" r="1.55" fill="#ff48b0"/>
+    </pattern>
+    <pattern id="pinkS" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+      <circle cx="3" cy="3" r="0.9" fill="#ff48b0"/>
+    </pattern>
+
+    <!-- knock the pink moon out where the ghost sits -->
+    <mask id="knockGhost" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <use href="#body" fill="#000"/>
+      <g stroke="#000" stroke-width="27" stroke-linecap="round"><use href="#armL"/><use href="#armR"/></g>
+    </mask>
+    <!-- arm outlines, hidden where the body overlaps -->
+    <mask id="armLine" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <g stroke="#fff" stroke-width="27" stroke-linecap="round"><use href="#armL"/><use href="#armR"/></g>
+      <g stroke="#000" stroke-width="20" stroke-linecap="round"><use href="#armL"/><use href="#armR"/></g>
+      <use href="#body" fill="#000"/>
+    </mask>
+    <!-- pale tint over body and arms, left blank at the highlight -->
+    <mask id="tintArea" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <use href="#body" fill="#fff"/>
+      <g stroke="#fff" stroke-width="20" stroke-linecap="round"><use href="#armL"/><use href="#armR"/></g>
+      <ellipse cx="72" cy="64" rx="13" ry="7.5" fill="#000" transform="rotate(-38 72 64)"/>
+      <circle cx="90" cy="47" r="5" fill="#000"/>
+    </mask>
+    <mask id="armShade" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <use href="#armR" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+      <use href="#body" fill="#000"/>
+    </mask>
+
+    <!-- grain: ink drops out in tiny specks; paper gets fibres -->
+    <filter id="inkGrain" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.4" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <filter id="paperGrain" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.38  0 0 0 6 -4.25" result="specks"/>
+      <feComposite in="specks" in2="SourceGraphic" operator="in" result="inside"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inside"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- paper -->
+  <rect x="8" y="8" width="240" height="240" rx="18" fill="#f4eee0" transform="rotate(-1.5 128 128)" filter="url(#paperGrain)"/>
+
+  <!-- PINK INK (fluorescent), printed slightly out of register -->
+  <g style="mix-blend-mode:multiply" filter="url(#inkGrain)">
+    <g transform="translate(2.4 -1.7) translate(128 128) scale(0.92) translate(-128 -128)">
+      <g mask="url(#knockGhost)">
+        <circle cx="168" cy="82" r="76" fill="url(#pinkS)"/>
+        <circle cx="168" cy="82" r="62" fill="url(#pinkM)"/>
+        <circle cx="168" cy="82" r="46" fill="url(#pinkL)"/>
+      </g>
+      <ellipse cx="70" cy="124" rx="10" ry="5.5" fill="#ff48b0"/>
+      <ellipse cx="154" cy="124" rx="10" ry="5.5" fill="#ff48b0"/>
+      <g transform="translate(215 155) rotate(14)" fill="#ff48b0">
+        <path fill-rule="evenodd" d="M-7 0A7 7 0 1 0 7 0A7 7 0 1 0 -7 0ZM-2.6 0A2.6 2.6 0 1 1 2.6 0A2.6 2.6 0 1 1 -2.6 0Z"/>
+        <use href="#skull"/>
+        <use href="#blade"/>
+      </g>
+      <rect x="44" y="182" width="14" height="14" rx="2" fill="#ff48b0" transform="rotate(-12 51 189)"/>
+      <rect x="137" y="213" width="11" height="11" rx="2" fill="#ff48b0" transform="rotate(-14 142 218)"/>
+      <rect x="94" y="226" width="7" height="7" rx="1" fill="#ff48b0"/>
+      <rect x="182" y="212" width="6" height="6" rx="1" fill="#ff48b0" transform="rotate(-10 185 215)"/>
+    </g>
+  </g>
+
+  <!-- BLUE INK -->
+  <g style="mix-blend-mode:multiply" filter="url(#inkGrain)">
+    <g transform="translate(128 128) scale(0.92) translate(-128 -128)">
+      <!-- pale ghost tint and shading -->
+      <rect width="256" height="256" fill="url(#tint)" mask="url(#tintArea)"/>
+      <g clip-path="url(#bodyClip)">
+        <path fill="url(#mid)" fill-rule="evenodd" d="M0 0H256V256H0ZM32 96A70 76 0 1 0 172 96A70 76 0 1 0 32 96Z"/>
+        <path fill="url(#deep)" fill-rule="evenodd" d="M0 0H256V256H0ZM14 90A82 88 0 1 0 178 90A82 88 0 1 0 14 90Z"/>
+        <rect x="102" y="170" width="9" height="9" fill="#3255a4"/>
+        <rect x="140" y="186" width="9" height="9" fill="#3255a4"/>
+        <rect x="48" y="160" width="7" height="7" fill="#3255a4"/>
+      </g>
+      <rect width="256" height="256" fill="url(#mid)" mask="url(#armShade)"/>
+
+      <!-- line work -->
+      <rect width="256" height="256" fill="#3255a4" mask="url(#armLine)"/>
+      <use href="#body" fill="none" stroke="#3255a4" stroke-width="6.5" stroke-linejoin="round"/>
+
+      <!-- face -->
+      <ellipse cx="89" cy="104" rx="8.5" ry="12.5" fill="#3255a4"/>
+      <ellipse cx="135" cy="104" rx="8.5" ry="12.5" fill="#3255a4"/>
+      <ellipse cx="112" cy="130" rx="4.5" ry="5.5" fill="#3255a4"/>
+
+      <!-- key line work and shading -->
+      <path d="M205.6 152.4A10 10 0 0 0 224.4 152.4" fill="none" stroke="#3255a4" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(215 155) rotate(14)">
+        <g clip-path="url(#keyClip)"><rect x="3" y="0" width="20" height="90" fill="url(#mid)"/></g>
+        <circle cx="0" cy="0" r="7" fill="none" stroke="#3255a4" stroke-width="4"/>
+        <g fill="none" stroke="#3255a4" stroke-width="4.5" stroke-linejoin="round">
+          <use href="#blade"/>
+          <use href="#skull"/>
+        </g>
+        <ellipse cx="-6.5" cy="21" rx="5" ry="5.8" fill="#3255a4"/>
+        <ellipse cx="6.5" cy="21" rx="5" ry="5.8" fill="#3255a4"/>
+        <path d="M0 27.5L-2.8 32L2.8 32Z" fill="#3255a4"/>
+        <path d="M-4 35.5V40M0 35.5V40M4 35.5V40" stroke="#3255a4" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g fill="none" stroke="#3255a4" stroke-width="3.5" stroke-linecap="round">
+        <path d="M235 168Q241 175 239 184"/>
+        <path d="M243 162Q250 170 248 179"/>
+      </g>
+
+      <!-- the memory, flaking away -->
+      <g stroke="#3255a4" stroke-width="3.5" stroke-linejoin="round">
+        <rect x="44" y="182" width="14" height="14" rx="2" fill="none" transform="rotate(-12 51 189)"/>
+        <rect x="74" y="204" width="12" height="12" rx="2" fill="url(#deep)" transform="rotate(10 80 210)"/>
+        <rect x="105" y="191" width="15" height="15" rx="2" fill="url(#mid)" transform="rotate(8 112 198)"/>
+        <rect x="137" y="213" width="11" height="11" rx="2" fill="none" transform="rotate(-14 142 218)"/>
+        <rect x="167" y="184" width="13" height="13" rx="2" fill="url(#mid)" transform="rotate(16 173 190)"/>
+      </g>
+      <g fill="#3255a4">
+        <rect x="54" y="210" width="8" height="8" rx="1" transform="rotate(20 58 214)"/>
+        <rect x="122" y="220" width="7" height="7" rx="1" transform="rotate(-18 125 223)"/>
+        <rect x="160" y="234" width="6" height="6" rx="1" transform="rotate(12 163 237)"/>
+        <rect x="66" y="238" width="5" height="5"/>
+        <rect x="140" y="244" width="4" height="4"/>
+      </g>
+      <rect x="114" y="242" width="5" height="5" fill="url(#mid)"/>
+    </g>
+  </g>
+</svg>

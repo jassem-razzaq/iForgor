@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roblox login parody</title>
+<meta name="claude:search" content="A parody of the Roblox log in screen for iForgor, a website that helps you remember your real password. Looks like Roblox's near-black page with a dark top bar of nav links and a search box, a centered column with dark rounded inputs, a light Log In button and grey secondary buttons, except the logo reads iFORGOR in chunky Roblox-style capitals whose O's are tilted squares. Pressing Log In checks the typed password against Roblox's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:#111216;color:#f7f7f8;font:16px/1.5 "Builder Sans","Nunito Sans","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.nav{background:#191b1d;border-bottom:1px solid #2a2c30}
+.nin{height:56px;display:flex;align-items:center;gap:28px;padding:0 20px;max-width:1920px;margin:0 auto}
+.wm{display:inline-flex;align-items:center;flex:none;font:900 26px/1 Montserrat,"Arial Black","Segoe UI",sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.wm svg{width:.95em;height:.95em;margin:0 -.01em;flex:none}
+.links{display:flex;gap:24px;font-size:16px;font-weight:600;color:#f7f7f8;white-space:nowrap}
+.links span{cursor:default}
+.search{flex:1;max-width:600px;height:36px;margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3b3d41;border-radius:8px;background:#111216;color:#a3a5aa;font-size:15px;white-space:nowrap;overflow:hidden}
+.search svg{flex:none;width:18px;height:18px}
+.su{flex:none;height:36px;border:0;border-radius:8px;padding:0 16px;background:#335fff;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.su:hover{background:#2a50e0}
+.su:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* form column */
+main{flex:1;padding:72px 16px 64px}
+.col{width:100%;max-width:360px;margin:0 auto}
+h1{font-size:32px;line-height:1.2;font-weight:800;text-align:center;margin:0 0 28px;letter-spacing:-.01em}
+.inp{display:block;width:100%;height:48px;margin:0 0 12px;border:1px solid #3b3d41;border-radius:8px;background:#191b1d;color:#f7f7f8;font:inherit;font-size:16px;padding:0 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp::placeholder{color:#8e9095}
+.inp:hover{border-color:#5b5d63}
+.inp:focus{border-color:#f7f7f8;box-shadow:0 0 0 1px #f7f7f8}
+.inp.bad{border-color:#f25a5a}
+.inp.bad:focus{box-shadow:0 0 0 1px #f25a5a}
+.inp.good{border-color:#3fc679}
+.inp.good:focus{box-shadow:0 0 0 1px #3fc679}
+#pw{margin-bottom:0}
+.msg{font-size:14px;font-weight:600;line-height:1.4;margin:8px 2px 0}
+.msg.err{color:#ff6464}
+.msg.ok{color:#3fc679}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s}
+.pri{margin-top:16px;border:0;background:#f7f7f8;color:#111216}
+.pri:hover{background:#dcdde0}
+.sec{margin-top:12px;border:1px solid #3b3d41;background:#26282c;color:#f7f7f8}
+.sec:hover{background:#303237;border-color:#4b4d52}
+.sec svg{width:20px;height:20px;flex:none}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px #111216,0 0 0 4px #f7f7f8}
+.lnk{background:none;border:0;padding:0;color:#f7f7f8;font-weight:700;cursor:pointer;border-radius:3px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lnk:hover{color:#fff;text-decoration-thickness:2px}
+.lnk:focus-visible{outline:2px solid #f7f7f8;outline-offset:2px}
+.fg{display:block;margin:20px auto 0;font-size:15px}
+.rule{border:0;border-top:1px solid #2f3135;margin:24px 0 12px}
+.signup{text-align:center;margin:28px 0 0;font-size:15px;color:#bcbec2}
+
+/* footer */
+footer{border-top:1px solid #2a2c30;padding:32px 20px 40px;color:#a3a5aa}
+.fin{max-width:970px;margin:0 auto;text-align:center}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:0 0 20px;font-size:18px;font-weight:600;color:#bcbec2}
+.flinks span{cursor:default}
+.langsel{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #3b3d41;border-radius:8px;font-size:14px;color:#d4d5d8;margin:0 0 18px}
+.langsel svg{width:16px;height:16px}
+.parody{font-size:12px;line-height:1.6;color:#8e9095;margin:0 auto;max-width:640px}
+.parody a{color:#d4d5d8;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.parody a:hover{color:#fff}
+.parody a:focus-visible{outline:2px solid #f7f7f8;outline-offset:2px;border-radius:2px}
+@media(max-width:860px){.search{display:none}.su{margin-left:auto}}
+@media(max-width:640px){
+  .links{display:none}
+  .nin{padding:0 14px;gap:12px}
+  main{padding:40px 16px 48px}
+  h1{font-size:28px}
+  .flinks{font-size:16px;gap:4px 18px}
+}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Roblox. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<header class="nav">
+  <div class="nin">
+    <span class="wm" role="img" aria-label="iForgor">iF<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" transform="rotate(15 50 50)" d="M13 13H87V87H13ZM39.5 39.5V60.5H60.5V39.5Z"/></svg>RG<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" transform="rotate(15 50 50)" d="M13 13H87V87H13ZM39.5 39.5V60.5H60.5V39.5Z"/></svg>R</span>
+    <div class="links"><span>Charts</span><span>Marketplace</span><span>Create</span><span>Robux</span></div>
+    <div class="search" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span></div>
+    <button class="su" type="button">Sign Up</button>
+  </div>
+</header>
+
+<main><div class="col">
+  <h1>Login to iForgor</h1>
+  <form id="f" autocomplete="off" novalidate>
+    <label class="sr" for="email">Username/Email/Phone</label>
+    <input class="inp" id="email" type="text" value="you@iforgor.com" placeholder="Username/Email/Phone" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+    <label class="sr" for="pw">Password</label>
+    <input class="inp" id="pw" type="password" placeholder="Password" data-lpignore="true" data-1p-ignore autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
+    <p class="msg" id="msg" role="status" aria-live="polite" hidden></p>
+    <button class="btn pri" type="submit">Log In</button>
+  </form>
+  <button class="lnk fg" type="button">Forgot Password or Username?</button>
+  <hr class="rule">
+  <button class="btn sec" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Email One-Time Code</button>
+  <button class="btn sec" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 14.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Another Logged In Device</button>
+  <p class="signup">Don't have an account? <button class="lnk" type="button">Sign Up</button></p>
+</div></main>
+
+<footer><div class="fin">
+  <p class="flinks"><span>About Us</span><span>Jobs</span><span>Blog</span><span>Parents</span><span>Gift Cards</span><span>Help</span><span>Terms</span><span>Accessibility</span><span>Privacy</span><span>Your Privacy Choices</span></p>
+  <span class="langsel"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 8h12.8M8 1.4c2 2 2 11.2 0 13.2M8 1.4c-2 2-2 11.2 0 13.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>English</span>
+  <p class="parody">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Roblox. <a href="../index.html">Back to iForgor</a></p>
+</div></footer>
+
+<script src="../assets/common-passwords.js"></script>
+<script>
+{
+  const ruleCheck = p => {
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    return {ok: true, txt: '\u2713 Fits Roblox\u2019s rules.'};
+  };
+  const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };
+  // end check
+
+  const pw = document.getElementById('pw'), msg = document.getElementById('msg');
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    pw.classList.toggle('bad', !r.ok); pw.classList.toggle('good', r.ok);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

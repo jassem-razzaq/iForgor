@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amazon sign-in parody</title>
+<meta name="claude:search" content="A parody of the Amazon sign-in screen for iForgor, a website that helps you remember your real password. Looks like Amazon's plain white page with a bordered Sign in box at the password step, you@iforgor.com already entered, and a yellow rounded Sign in button, except the logo reads iforgor in Amazon-style bold black lowercase with an orange smile swoosh. Pressing Sign in checks the typed password against Amazon's rules in your browser and sends nothing.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;background:#fff;color:#0f1111;font:13px/19px "Amazon Ember",Arimo,Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
+.wrap{width:min(350px,100% - 32px)}
+.logo-row{text-align:center;padding:14px 0 18px}
+.logo{display:inline-block;position:relative;text-decoration:none;color:#000;font-family:"Amazon Ember",Arimo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:33px;line-height:30px;letter-spacing:-1.6px;padding:0 3px 10px 1px}
+.logo svg{position:absolute;left:2px;right:0;bottom:0;width:calc(100% - 4px);height:14px}
+.logo:focus-visible{outline:2px solid #007185;outline-offset:3px;border-radius:3px}
+.box{border:1px solid #ddd;border-radius:8px;padding:20px 26px}
+h1{font-size:28px;line-height:1.2;font-weight:400;margin:0 0 10px;padding-bottom:4px}
+.ident{margin:0 0 14px}
+.ident .who{word-break:break-all}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#2162a1;cursor:pointer}
+.lnk:hover{color:#174e87;text-decoration:underline}
+.lnk:focus-visible{outline:none;border-radius:3px;box-shadow:0 0 0 3px #c8f3fa,0 0 0 1px #007185}
+.lab-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 2px 2px}
+.lab-row label{font-weight:700}
+.field input{display:block;width:100%;height:31px;padding:3px 7px;border:1px solid #888c8c;border-top-color:#949494;border-radius:4px;box-shadow:0 1px 2px rgba(15,17,17,.15) inset;background:#fff;font:inherit;font-size:13px;color:#0f1111;outline:0}
+.field input:focus{border-color:#007185;box-shadow:0 0 0 3px #c8f3fa,0 1px 2px rgba(15,17,17,.15) inset}
+.field.bad input{border-color:#d00;box-shadow:0 0 0 3px rgba(221,0,0,.12) inset}
+.field.bad input:focus{border-color:#d00;box-shadow:0 0 0 3px rgba(221,0,0,.15),0 1px 2px rgba(15,17,17,.15) inset}
+.field.good input{border-color:#067d62}
+.msg{display:flex;gap:5px;align-items:flex-start;font-size:12px;line-height:15px;margin:5px 0 0 2px}
+.msg.err{color:#c40000}
+.msg.err::before{content:"!";flex:none;width:13px;height:13px;margin-top:1px;border-radius:50%;background:#c40000;color:#fff;font:700 10px/13px Arial,sans-serif;text-align:center}
+.msg.ok{color:#067d62}
+.btn{display:block;width:100%;margin:14px 0 0;height:31px;border-radius:100px;font:inherit;font-size:13px;color:#0f1111;cursor:pointer}
+.btn-primary{background:#ffd814;border:1px solid #fcd200;box-shadow:0 2px 5px 0 rgba(213,217,217,.5)}
+.btn-primary:hover{background:#f7ca00;border-color:#f2c200}
+.btn:focus-visible{outline:none;border-color:#008296;box-shadow:0 0 0 3px #c8f3fa,0 2px 5px 0 rgba(213,217,217,.5)}
+.keep{display:flex;align-items:center;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.keep label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.keep input{width:13px;height:13px;margin:0;accent-color:#007185}
+.keep input:focus-visible{outline:2px solid #007185;outline-offset:2px}
+.caret{display:inline-block;width:0;height:0;margin-left:4px;vertical-align:2px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid #777}
+.legal{font-size:12px;line-height:18px;margin:18px 0 0}
+.legal a{color:#2162a1;text-decoration:none}
+.legal a:hover{color:#174e87;text-decoration:underline}
+.legal a:focus-visible{outline:none;border-radius:3px;box-shadow:0 0 0 3px #c8f3fa,0 0 0 1px #007185}
+.divider{position:relative;text-align:center;margin:22px 0 14px;line-height:1}
+.divider::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #e7e7e7}
+.divider h5{position:relative;display:inline-block;margin:0;padding:0 8px;background:#fff;font-size:12px;font-weight:400;line-height:1;color:#767676}
+.btn-normal{margin:0;background:#f0f2f2;border:1px solid #d5d9d9;box-shadow:0 2px 5px 0 rgba(213,217,217,.5)}
+.btn-normal:hover{background:#e3e6e6}
+footer{width:100%;margin-top:26px;padding-bottom:28px;text-align:center}
+.fdiv{position:relative;height:44px;margin-bottom:-18px;background:linear-gradient(to bottom,rgba(0,0,0,.14),rgba(0,0,0,.03) 3px,transparent)}
+.fdiv::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#fff,rgba(255,255,255,0),#fff)}
+.flinks{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;font-size:11px;line-height:16px}
+.flinks span{margin:0 11px;color:#2162a1;cursor:default}
+</style>
+</head>
+<body>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Amazon. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
+<div class="wrap">
+  <div class="logo-row">
+    <a class="logo" href="../index.html" aria-label="iForgor home">iforgor<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2C28 11.5 66 12 93 3.6Q95.4 3.2 95.2 6.4C66 16.8 27 15.8 3 2Z" fill="#ff9900"/></svg></a>
+  </div>
+
+  <main class="box">
+    <h1>Sign in</h1>
+    <div class="ident"><span class="who">you@iforgor.com</span> <button class="lnk" type="button">Change</button></div>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="lab-row">
+        <label for="pw">Password</label>
+        <button class="lnk" type="button">Forgot your password?</button>
+      </div>
+      <div class="field" id="pwbox">
+        <input id="pw" type="password" data-lpignore="true" data-1p-ignore autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <div class="keep">
+      <label><input type="checkbox"> Keep me signed in.</label>
+      <button class="lnk" type="button">Details<span class="caret" aria-hidden="true"></span></button>
+    </div>
+    <p class="legal">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Amazon. <a href="../index.html">Back to iForgor</a></p>
+  </main>
+
+  <div class="divider"><h5>New to iForgor?</h5></div>
+  <button class="btn btn-normal" type="button">Create your iForgor account</button>
+</div>
+
+<footer>
+  <div class="fdiv" aria-hidden="true"></div>
+  <div class="flinks"><span>Conditions of Use</span><span>Privacy Notice</span><span>Help</span></div>
+</footer>
+
+<script>
+{
+  const check = p => {
+    if (!p) return {ok: false, txt: 'Enter your password.'};
+    if ([...p].length < 6) return {ok: false, txt: 'Password must be at least 6 characters.'};
+    return {ok: true, txt: '\u2713 Fits Amazon\u2019s rules.'};
+  };
+  // end check
+
+  const pw = document.getElementById('pw'), box = document.getElementById('pwbox'), msg = document.getElementById('msg');
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = check(pw.value);
+    box.classList.toggle('bad', !r.ok); box.classList.toggle('good', r.ok);
+    msg.className = 'msg ' + (r.ok ? 'ok' : 'err'); msg.textContent = r.txt; msg.hidden = false;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
