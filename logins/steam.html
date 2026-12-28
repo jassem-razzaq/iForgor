@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Steam sign-in parody</title>
+<title>Steam sign-in parody: rember your password</title>
 <meta name="claude:search" content="A parody of the Steam store sign-in page for iForgor, a website that helps you remember your real password. Looks like Steam's dark blue store with the STORE, COMMUNITY, ABOUT and SUPPORT header, a filled-in account name, a password field, a blue gradient Sign in button and a QR code panel, except the logo reads iFORGOR in Steam-style wide white capitals. Pressing Sign in checks the typed password against Steam's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,64 +96,64 @@ h1{font-size:32px;font-weight:600;line-height:1.1;color:#fff;margin:0 0 22px;let
 </style>
 </head>
 <body>
-<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Steam. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#ffc35c;color:#0e1a4a;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:700 16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:3px;background:#0e1a4a;color:#ffc35c;font:800 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with Steam. Nothing you type is sent or saved. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
 <header class="gh">
   <div class="in">
     <button class="burger" type="button" aria-label="Menu"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="#dcdedf" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div class="logo">iFORGOR</div>
     <nav class="nav" aria-label="Main">
-      <span class="on">Store</span><span>Community</span><span>About</span><span>Support</span>
+      <span class="on">forgor store</span><span>rember community</span><span>about forgor</span><span>rember support</span>
     </nav>
     <div class="ga">
       <button class="inst" type="button"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M2.8 5.2 6 8.4l3.2-3.2M1.5 10.8h9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Install iForgor</button>
-      <span><button class="tl" type="button">login</button> &nbsp;|&nbsp; <button class="tl" type="button">language<svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M0 0h8L4 5z" fill="#b8b6b4"/></svg></button></span>
+      <span><button class="tl" type="button">login, rember?</button> &nbsp;|&nbsp; <button class="tl" type="button">language I forgor<svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M0 0h8L4 5z" fill="#b8b6b4"/></svg></button></span>
     </div>
   </div>
 </header>
 
 <div class="page">
   <main class="wrap">
-    <h1>Sign in</h1>
+    <h1>Sign in, if you rember</h1>
     <div class="panel">
       <form class="col" id="f" autocomplete="off" novalidate>
         <div class="f">
-          <label class="lab blue" for="user">Sign in with account name</label>
+          <label class="lab blue" for="user">Sign in with account name you rember</label>
           <input class="inp" id="user" type="text" value="you_forgor" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
         </div>
         <div class="f" id="pwbox">
-          <label class="lab" for="pw">Password</label>
+          <label class="lab" for="pw">Password you forgor</label>
           <input class="inp" id="pw" type="password" data-lpignore="true" data-1p-ignore aria-describedby="msg" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
           <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
         </div>
-        <label class="rem"><input id="keep" type="checkbox" checked><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 6.4 4.6 9.1 10.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Remember me</label>
-        <button class="go" type="submit">Sign in</button>
-        <button class="help" type="button">Help, I can't sign in</button>
+        <label class="rem"><input id="keep" type="checkbox" checked><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 6.4 4.6 9.1 10.2 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rember me</label>
+        <button class="go" type="submit">Sign in (rember?)</button>
+        <button class="help" type="button">Help, I forgor how to sign in</button>
       </form>
       <div class="qrcol">
-        <div class="lab blue">Or sign in with QR</div>
+        <div class="lab blue">Or rember with QR</div>
         <div class="qrbox" id="qr"></div>
-        <p class="qrtxt">Use the <button class="bl" type="button">iForgor Mobile App</button> to sign in via QR code</p>
+        <p class="qrtxt">Rember to sign in via QR code with the <button class="bl" type="button">iForgor Mobile App</button></p>
       </div>
     </div>
-    <p class="parody">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Valve. <a href="../index.html">Back to iForgor</a></p>
+    <p class="parody">Educational practice page by iForgor, not associated with or endorsed by Valve. Brand names are trademarks of their owners. Nothing you type is sent or saved. Only type your real password on the real site. <a href="../index.html">Back to iForgor</a> · <a href="../about.html">About and privacy</a></p>
   </main>
 
   <section class="join">
     <div class="wrap">
       <div class="l">
         <h2>New to iForgor?</h2>
-        <button class="mk" type="button">Create an account</button>
+        <button class="mk" type="button">Make an account to forgor</button>
       </div>
-      <p>It's free and easy. Discover thousands of games to play with millions of new friends. <button class="bl" type="button">Learn more about iForgor</button></p>
+      <p>It's free and easy to forgor. Discover thousands of games you'll rember with millions of new friends. <button class="bl" type="button">Learn more about iForgor</button></p>
     </div>
   </section>
 </div>
 
 <footer class="ft">
   <div class="in">
-    <p>&copy; 2026 iForgor. All rights reserved. All trademarks are property of their respective owners in the US and other countries.<br>VAT included in all prices where applicable. <span class="lk">Privacy Policy</span><span class="sep">|</span><span class="lk">Legal</span><span class="sep">|</span><span class="lk">iForgor Subscriber Agreement</span><span class="sep">|</span><span class="lk">Refunds</span><span class="sep">|</span><span class="lk">Cookies</span></p>
-    <p><span class="lk">About iForgor</span><span class="sep">|</span><span class="lk">Jobs</span><span class="sep">|</span><span class="lk">iForgorworks</span><span class="sep">|</span><span class="lk">iForgor Distribution</span><span class="sep">|</span><span class="lk">Support</span><span class="sep">|</span><span class="lk">Gift Cards</span><span class="sep">|</span><span class="lk">iForgor</span><span class="sep">|</span><span class="lk">@iforgor</span></p>
+    <p>&copy; 2026 iForgor. All rights reserved, we rember. All trademarks are property of their respective owners in the US and other countries.<br>VAT included in all prices, if we rember. <span class="lk">Privacy Policy you forgor</span><span class="sep">|</span><span class="lk">Legal stuff I forgor</span><span class="sep">|</span><span class="lk">iForgor Subscriber Agreement</span><span class="sep">|</span><span class="lk">Rember Refunds</span><span class="sep">|</span><span class="lk">Cookies we forgor</span></p>
+    <p><span class="lk">About iForgor</span><span class="sep">|</span><span class="lk">Jobs I forgor</span><span class="sep">|</span><span class="lk">iForgorworks</span><span class="sep">|</span><span class="lk">iForgor Distribution</span><span class="sep">|</span><span class="lk">Support, I forgor</span><span class="sep">|</span><span class="lk">Gift Cards you forgor</span><span class="sep">|</span><span class="lk">iForgor</span><span class="sep">|</span><span class="lk">@iforgor</span></p>
   </div>
 </footer>
 

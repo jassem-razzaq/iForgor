@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About iForgor</title>
+<meta name="claude:search" content="About, privacy and disclaimers for iForgor, a website that helps you remember your real password. Explains that iForgor is an educational project not affiliated with any site it mentions, that practice login pages send nothing, what little data leaves the browser, and credits and licenses. A plain text page in iForgor's royal and icy blue pixel style.">
+<meta name="description" content="About iForgor: an educational, unaffiliated project. What happens to your data, how the practice pages work, and credits.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lede{font-size:18px;margin:0;max-width:36em}
+.doc{max-width:46em}
+.doc h2{font-size:clamp(24px,2.6vw,30px);margin:36px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc p,.doc li{font-size:17px}
+.doc ul{padding-left:22px}
+.doc li{margin:6px 0}
+.key{background:var(--warnbg);border:2px solid var(--warn);border-radius:6px;padding:14px 18px;font-weight:600}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--card);border:2px solid var(--soft);border-radius:6px;padding:14px;overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="36" height="36">iForgor</a>
+  <nav aria-label="Sections"><a href="index.html">Check a password</a><a href="requirements.html">All requirements</a><a href="index.html#practice">Practice logins</a></nav>
+</div></header>
+
+<main>
+<section class="band deep"><div class="wrap">
+  <h1>About iForgor</h1>
+  <p class="lede">A free, educational tool for rembering a password you forgor. Not affiliated with any site it mentions.</p>
+</div></section>
+
+<section class="band"><div class="wrap doc">
+  <h2>What it is</h2>
+  <p>iForgor shows the password rules a site uses and checks your guess against them, because remembering the rules often brings the password back. It is a free educational project with no accounts, no ads and nothing to buy.</p>
+
+  <h2>Not affiliated with anyone</h2>
+  <p>iForgor is not associated with, sponsored by or endorsed by any company or website it mentions. Company and product names are trademarks of their owners and are used only to say whose password rules are described. iForgor uses none of their logos.</p>
+
+  <h2>About the practice login pages</h2>
+  <p>The practice pages are educational look-alikes, written from scratch for this project to jog your memory. Each one shows a practice banner, uses the iForgor name in place of the real logo, makes no network requests, and saves nothing.</p>
+  <p class="key">Only ever type your real password into the real site, at its real address. iForgor will never ask you to sign in.</p>
+
+  <h2>Privacy</h2>
+  <ul>
+    <li>Password checks run in your browser. Your password is never sent anywhere and never stored.</li>
+    <li>The leak check on the checker page runs when you press Enter or leave the password field. It sends only the first 5 characters of a SHA-1 hash of your guess to the <a href="https://haveibeenpwned.com/Passwords">Pwned Passwords</a> service from Have I Been Pwned, which cannot work out your password from that. The matching happens in your browser.</li>
+    <li>Your browser remembers which site you last picked, in its local storage on your device only.</li>
+    <li>There are no cookies, no analytics and no tracking.</li>
+    <li>Fonts load from Google Fonts, so Google can see your IP address when a page loads.</li>
+    <li>iForgor is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
+  </ul>
+
+  <h2>Accuracy</h2>
+  <p>Sites change their password rules without notice, and some rules differ by country or by account age, so what iForgor shows may be out of date or incomplete. Always follow what the real site tells you. iForgor is provided as is, without any warranty.</p>
+
+  <h2>Credits and licenses</h2>
+  <ul>
+    <li>Common passwords: the 10,000 most common passwords list from <a href="https://github.com/danielmiessler/SecLists">SecLists</a> by Daniel Miessler, MIT License (notice below).</li>
+    <li>Breach data: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> by Troy Hunt.</li>
+    <li>Fonts: Pixelify Sans, Inter and JetBrains Mono, all under the SIL Open Font License, served by Google Fonts.</li>
+    <li>Goldie and all other artwork were made for iForgor.</li>
+  </ul>
+  <pre>SecLists, MIT License
+
+Copyright (c) 2018 Daniel Miessler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+</div></section>
+</main>
+
+<footer class="band foot deep"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30">iForgor</a>
+  <p>Educational project. Not affiliated with any site listed. <a href="about.html" aria-current="page">About and privacy</a></p>
+</div></footer>
+</body>
+</html>

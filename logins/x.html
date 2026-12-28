@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>X login parody</title>
+<title>X login parody, for when you forgor</title>
 <meta name="claude:search" content="A parody of the X (formerly Twitter) login screen for iForgor, a website that helps you remember your real password. Looks like X's dark login dialog on a dimmed backdrop, with a greyed-out email field, a password field with an eye toggle and a big white Log in pill, except the logo spot reads iForgor in heavy white type. Pressing Log in checks the typed password against X's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +72,7 @@ h1{font-size:31px;line-height:36px;font-weight:800;color:#e7e9ea;margin:20px 0 1
 </style>
 </head>
 <body>
-<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real X. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#ffc35c;color:#0e1a4a;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:700 16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:3px;background:#0e1a4a;color:#ffc35c;font:800 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with X. Nothing you type is sent or saved. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
 <main class="mask">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ttl">
@@ -83,25 +83,25 @@ h1{font-size:31px;line-height:36px;font-weight:800;color:#e7e9ea;margin:20px 0 1
     </div>
     <form id="f" autocomplete="off" novalidate>
       <div class="body">
-        <h1 id="ttl">Enter your password</h1>
+        <h1 id="ttl">Enter the password you forgor</h1>
         <div class="field off">
           <input id="email" type="text" value="you@iforgor.com" placeholder=" " disabled autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
-          <label for="email">Email</label>
+          <label for="email">Email you rember</label>
         </div>
         <div class="field pw" id="pwbox">
           <input id="pw" type="password" placeholder=" " autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore autocomplete="off" autocorrect="off" data-bwignore data-form-type="other">
-          <label for="pw">Password</label>
+          <label for="pw">Password you forgor</label>
           <button class="eye" id="eye" type="button" aria-label="Reveal password" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path id="slash" d="M4 4l16 16" hidden/></g></svg>
           </button>
         </div>
         <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
-        <button class="lnk forgot" type="button">Forgot password?</button>
+        <button class="lnk forgot" type="button">I forgor my password</button>
       </div>
       <div class="foot">
-        <button class="login" type="submit">Log in</button>
-        <p class="signup">Don't have an account? <button class="lnk" type="button">Sign up</button></p>
-        <p class="legal">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with X. <a href="../index.html">Back to iForgor</a></p>
+        <button class="login" type="submit">Log in, if you rember</button>
+        <p class="signup">No account to forgor yet? <button class="lnk" type="button">Sign up and rember it</button></p>
+        <p class="legal">Educational practice page by iForgor, not associated with or endorsed by X. Brand names are trademarks of their owners. Nothing you type is sent or saved. Only type your real password on the real site. <a href="../index.html">Back to iForgor</a> · <a href="../about.html">About and privacy</a></p>
       </div>
     </form>
   </div>

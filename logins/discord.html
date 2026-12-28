@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Discord login parody</title>
+<title>Discord login parody, for when you forgor</title>
 <meta name="claude:search" content="A parody of the Discord login screen for iForgor, a website that helps you remember your real password. Looks like Discord's blurple sign-in with a dark card, a filled-in email, a password field and a QR panel, except the logo reads iForgor in the brand's rounded white logotype. Pressing Log In checks the typed password against Discord's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@ body{min-height:100%;font:16px/1.4 "Noto Sans",system-ui,sans-serif;color:#F2F3F
   radial-gradient(60vw 60vw at 12% 18%, rgba(255,255,255,.10), transparent 60%),
   radial-gradient(55vw 55vw at 88% 85%, rgba(0,0,0,.14), transparent 60%),
   linear-gradient(160deg,#5865F2,#404EED);
- display:flex;align-items:center;justify-content:center;padding:84px 16px 56px;position:relative;overflow-x:hidden}
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 56px;position:relative;overflow-x:hidden}
 .brand{position:absolute;top:22px;left:26px;display:flex;align-items:center;gap:11px}
 .brand .dot{width:38px;height:38px;background:#fff;border-radius:11px;display:grid;place-items:center}
 .brand .dot span{font-family:"Quicksand",sans-serif;font-weight:700;font-size:26px;color:#5865F2;line-height:1}
@@ -52,40 +52,40 @@ input:focus{outline:none;border-color:#00A8FC}
 .qr h2{font-size:20px;font-weight:700;color:#fff;margin:22px 0 7px}
 .qr p{font-size:14px;color:#B5BAC1;margin:0}
 .pfoot a{color:#fff;font-weight:600}
-.pfoot{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;line-height:1.5;color:rgba(255,255,255,.78);padding:0 16px}
+.pfoot{position:static;width:100%;max-width:784px;margin:18px auto 0;text-align:center;font-size:12px;line-height:1.5;color:rgba(255,255,255,.78);padding:0 16px}
 @media(max-width:720px){.card{max-width:480px;padding:26px}.qr{display:none}}
 </style>
 </head>
 <body>
-<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;background:#ffc35c;color:#0e1a4a;border-bottom:2px solid #0e1a4a;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:7px 12px">Practice page from iForgor, not the real Discord. Nothing you type is sent. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
+<div id="iforgor-banner" role="note" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;margin:0;padding:10px 14px;background:#ffc35c;color:#0e1a4a;border-bottom:8px solid #0e1a4a;border-image:repeating-linear-gradient(-45deg,#0e1a4a 0 10px,#ffc35c 10px 20px) 8;box-shadow:0 3px 12px rgba(0,0,0,.35);font:700 16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center"><span style="display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:3px;background:#0e1a4a;color:#ffc35c;font:800 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">PRACTICE PAGE</span>Educational practice page by iForgor. Not associated with Discord. Nothing you type is sent or saved. <a href="../index.html" style="color:#0e1a4a;text-decoration:underline;font:inherit">Back to iForgor</a></div>
 <script>{const b=document.getElementById('iforgor-banner'),fit=()=>{const h=b.offsetHeight+'px',r=document.documentElement.style;r.paddingTop=h;r.setProperty('--iforgor-banner',h);};fit();new ResizeObserver(fit).observe(b);}</script>
 <div class="brand"><span class="dot"><span>?</span></span><span class="mark">iForgor</span></div>
 
 <main class="card">
   <form class="form" id="f" autocomplete="off" novalidate>
-    <h1>Welcome back!</h1>
-    <p class="sub">We're so excited to see you again!</p>
+    <h1>Welcome back! Rember&nbsp;us?</h1>
+    <p class="sub">We're so excited you rembered us!</p>
     <div class="field">
-      <label for="email">Email or Phone Number <b aria-hidden="true">*</b></label>
+      <label for="email">Email you hopefully rember <b aria-hidden="true">*</b></label>
       <input id="email" type="text" value="you@iforgor.com" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
     </div>
     <div class="field">
-      <label for="pw">Password <b aria-hidden="true">*</b></label>
+      <label for="pw">Password you forgor <b aria-hidden="true">*</b></label>
       <input id="pw" type="password" data-lpignore="true" data-1p-ignore autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-bwignore data-form-type="other">
-      <button class="link forgot" type="button">Forgot your password?</button>
+      <button class="link forgot" type="button">Did you forgor your password?</button>
     </div>
     <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
-    <button class="btn" type="submit">Log In</button>
-    <p class="reg">Need an account? <button class="link" type="button">Register</button></p>
+    <button class="btn" type="submit">Log In, if you rember</button>
+    <p class="reg">No account to rember? <button class="link" type="button">Register one to forgor</button></p>
   </form>
   <div class="qr">
     <div class="qrwrap"><div id="qr"></div><div class="qrbadge"><span>?</span></div></div>
-    <h2>Log in with QR Code</h2>
-    <p>Scan this with the <b>iForgor</b> mobile app to log in instantly. Assuming you remember your PIN.</p>
+    <h2>Rember with QR Code</h2>
+    <p>Rember to scan this with the <b>iForgor</b> mobile app to log in instantly. Assuming you didn't forgor your PIN.</p>
   </div>
 </main>
 
-<p class="pfoot">iForgor helps you remember your real password. It's checked in your browser and never sent anywhere. Not affiliated with Discord. <a href="../index.html">Back to iForgor</a></p>
+<p class="pfoot">Educational practice page by iForgor, not associated with or endorsed by Discord. Brand names are trademarks of their owners. Nothing you type is sent or saved. Only type your real password on the real site. <a href="../index.html">Back to iForgor</a> · <a href="../about.html">About and privacy</a></p>
 
 <script src="../assets/common-passwords.js"></script>
 <script>

@@ -68,4 +68,5 @@ button:active{transform:translate(3px,3px);box-shadow:none}
 .foot .brand{font-size:24px;color:var(--ondeep)}
 .foot .brand img{width:30px;height:30px}
 .foot p{margin:0;max-width:44em;color:var(--ondeep2);font-size:15px}
+.foot p a{color:var(--ondeep);font-weight:600}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
