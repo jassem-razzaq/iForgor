@@ -34,7 +34,8 @@ jobs:
         run: |
           # The pages are also shown in the claude.ai artifact preview. Its hot-reload
           # snippet and search meta tag do nothing on the live site, so drop them.
-          sed -i '/self\.claude?\.hot/d; /name="claude:search"/d' _site/*.html _site/logins/*.html
+          # Whole tags are removed, since a formatter may spread one over several lines.
+          perl -0pi -e 's{[ \t]*<script type="module">(?:(?!</script>).)*?self\.claude\?\.hot.*?</script>[ \t]*\r?\n?}{}gs; s{[ \t]*<meta\s[^>]*name="claude:search"[^>]*>[ \t]*\r?\n?}{}gs' _site/*.html _site/logins/*.html
           if grep -rlE 'self\.claude|claude:search' _site --include='*.html'; then
             echo "Preview-tool code is still present in the files above" >&2
             exit 1

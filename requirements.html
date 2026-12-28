@@ -7,9 +7,7 @@
 <meta name="claude:search" content="Password requirements for 22 popular sites on iForgor, a website that helps you remember your real password. A searchable list of cards, grouped by category, each showing a site's rules such as minimum length or required characters, with links to check a password or practice that site's login. Royal and icy blue pixel-art look.">
 <meta name="description" content="Password requirements for Google, Apple, Netflix, Steam and 18 more sites, at a glance.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .lede{font-size:18px;margin:0;max-width:34em}
@@ -74,6 +72,7 @@ const card = s => `<article class="req" id="${s.id}" data-name="${esc(s.name.toL
   <h3>${esc(s.name)}</h3>
   <ul>${s.rules.map(item).join('')}</ul>
   ${s.notes && !s.fake ? `<p class="also">Also checks: ${esc(s.notes.map(lowerFirst).join('; '))}</p>` : ''}
+  ${s.old && !s.fake ? `<p class="also">Made it a while ago? ${esc(s.old)}</p>` : ''}
   <div class="links"><a href="index.html#${s.id}">Check a password</a>${s.practice ? `<a href="${s.practice}">Practice login</a>` : ''}</div>
 </article>`;
 const groups = [...new Set(SITES.map(s => s.g))];

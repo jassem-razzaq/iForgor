@@ -7,9 +7,7 @@
 <title>TikTok login parody, for when you forgor</title>
 <meta name="claude:search" content="A parody of the TikTok web login screen for iForgor, a website that helps you remember your real password. Looks like TikTok's white email or username login page with grey filled fields, an eye toggle and a big red Log in button, except the logo reads iForgor in bold black type with TikTok's cyan and red glitch shadows. Pressing Log in checks the typed password against TikTok's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -103,8 +101,8 @@ footer{flex:none;background:#000;color:#fff;display:flex;align-items:center;just
     const n = [...p].length, miss = [];
     if (n < 8) miss.push('at least 8 characters');
     if (n > 20) miss.push('no more than 20 characters');
-    if (!/[A-Za-z]/.test(p)) miss.push('a letter');
-    if (!/[0-9]/.test(p)) miss.push('a number');
+    const kinds = [/[A-Za-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length;
+    if (kinds < 2) miss.push('at least 2 of: letters, numbers, symbols');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits TikTok\u2019s rules.'};
   };
   // end check

@@ -2,7 +2,7 @@
 
 ## SecLists
 
-`assets/common-passwords.js` contains passwords from the "10k most common" list in [SecLists](https://github.com/danielmiessler/SecLists), filtered to 6 or more characters and lowercased.
+`assets/common-passwords.js` contains passwords from the "10k most common" list in [SecLists](https://github.com/danielmiessler/SecLists), filtered to 6 or more characters and lowercased. The notice below is also at the top of that file.
 
 ```
 MIT License
@@ -34,4 +34,4 @@ The leak check queries the [Pwned Passwords](https://haveibeenpwned.com/Password
 
 ## Fonts
 
-Pixelify Sans, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 and served by Google Fonts.
+The fonts in `assets/fonts/` come from Google Fonts and are hosted with the site. All of them are licensed under the SIL Open Font License 1.1. Each font's copyright notice and the full license are in `assets/fonts/LICENSES.txt`.

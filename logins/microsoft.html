@@ -97,6 +97,7 @@ footer span{margin-left:8px;margin-right:8px;color:#000;cursor:default;white-spa
 </div>
 <footer><span>Terms of use I forgor</span><span>Rember privacy &amp; cookies</span><span aria-hidden="true">... I forgor the rest</span></footer>
 
+<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -106,7 +107,9 @@ footer span{margin-left:8px;margin-right:8px;color:#000;cursor:default;white-spa
     if ([...p].length < 8) miss.push('at least 8 characters');
     const kinds = [/[A-Z]/, /[a-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length;
     if (kinds < 2) miss.push('at least 2 of: uppercase letters, lowercase letters, numbers, symbols');
-    return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Microsoft\u2019s rules.'};
+    if (miss.length) return {ok: false, txt: 'Password needs ' + list(miss) + '.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
+    return {ok: true, txt: '\u2713 Fits Microsoft\u2019s rules.'};
   };
   // end check
 

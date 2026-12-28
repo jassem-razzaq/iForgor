@@ -7,9 +7,7 @@
 <title>Twitch login parody, for when you forgor</title>
 <meta name="claude:search" content="A parody of the Twitch log in modal for iForgor, a website that helps you remember your real password. Looks like Twitch's dark modal over a dimmed stream directory, with Log In and Sign Up tabs, a filled-in username, a password field with an eye toggle and a purple Log In button, except the logo reads iforgor in Twitch-style chunky purple letters. Pressing Log In checks the typed password against Twitch's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -163,6 +161,7 @@ h1{margin:0;font-size:20px;font-weight:700;line-height:1.2}
   </div>
 </div>
 
+<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const check = p => {
@@ -170,6 +169,8 @@ h1{margin:0;font-size:20px;font-weight:700;line-height:1.2}
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if (n < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
     if (n > 71) return {ok: false, txt: 'Password must be 71 characters or fewer.'};
+    if (!/^[\x20-\x7E]*$/.test(p)) return {ok: false, txt: 'Password can only use standard keyboard characters.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Twitch\u2019s rules.'};
   };
   // end check

@@ -7,9 +7,7 @@
 <title>PayPal login parody (rember?)</title>
 <meta name="claude:search" content="A parody of the PayPal log in screen for iForgor, a website that helps you remember your real password. Looks like PayPal's clean white password step, with the email already entered and a Change link, a password field, a blue pill Log In button and an outline Sign Up button, except the logo reads iForgor in PayPal-style bold italic two-tone blue. Pressing Log In checks the typed password against PayPal's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -106,6 +104,8 @@ footer{background:#f7f9fa;color:#6c7378;font-size:13px;line-height:1.5;padding:1
     if (n < 8) miss.push('at least 8 characters');
     if (n > 20) miss.push('no more than 20 characters');
     if (!/[^A-Za-z\s]/.test(p)) miss.push('a number or a symbol');
+    if (/\s/.test(p)) miss.push('no spaces');
+    if (/(.)\1{3}/u.test(p)) miss.push('no character more than 3 times in a row');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits PayPal\u2019s rules.'};
   };
   // end check

@@ -7,9 +7,7 @@
 <title>Snapchat login parody: rember your password</title>
 <meta name="claude:search" content="A parody of the Snapchat web log in screen for iForgor, a website that helps you remember your real password. Looks like Snapchat's clean white password step, with the email already entered above an Enter Password heading, a light grey rounded password field and a bright blue pill Log in button, except the ghost logo spot shows iForgor in bold black on a Snapchat-yellow badge. Pressing Log in checks the typed password against Snapchat's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -87,11 +85,13 @@ footer{border-top:1px solid #edeef0;padding:18px 20px 22px;text-align:center;col
   <p class="flinks"><span>Privacy Policy you forgor</span><span>Rember the Terms</span><span>Cookies we forgor</span><span>Support, I forgor</span><span>English (US), rember?</span></p>
 </footer>
 
+<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Snapchat\u2019s rules.'};
   };
   // end check

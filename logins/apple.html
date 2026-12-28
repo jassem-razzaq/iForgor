@@ -7,9 +7,7 @@
 <title>Apple sign-in parody, for when you forgor</title>
 <meta name="claude:search" content="A parody of the Apple Account sign-in screen for iForgor, a website that helps you remember your real password. Looks like Apple's clean white rounded sign-in card on light grey, with a joined email and password field, a round arrow button and blue links, except the logo spot reads iForgor in Apple-style black type. Pressing the arrow checks the typed password against Apple's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -77,6 +75,7 @@ h1{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,"Helvetic
 </main>
 <p class="parody">Educational practice page by iForgor, not associated with or endorsed by Apple. Brand names are trademarks of their owners. Nothing you type is sent or saved. Only type your real password on the real site. <a href="../index.html">Back to iForgor</a> · <a href="../about.html">About and privacy</a></p>
 
+<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -84,10 +83,14 @@ h1{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,"Helvetic
     if (!p) return {ok: false, txt: 'Enter your password.'};
     const miss = [];
     if ([...p].length < 8) miss.push('at least 8 characters');
+    if ([...p].length > 63) miss.push('no more than 63 characters');
     if (!/[A-Z]/.test(p)) miss.push('an uppercase letter');
     if (!/[a-z]/.test(p)) miss.push('a lowercase letter');
     if (!/[0-9]/.test(p)) miss.push('a number');
-    return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Apple\u2019s rules.'};
+    if (/(.)\1{2}/u.test(p)) miss.push('no character more than twice in a row');
+    if (miss.length) return {ok: false, txt: 'Password needs ' + list(miss) + '.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
+    return {ok: true, txt: '\u2713 Fits Apple\u2019s rules.'};
   };
   // end check
 

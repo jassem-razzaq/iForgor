@@ -7,9 +7,7 @@
 <title>Steam sign-in parody: rember your password</title>
 <meta name="claude:search" content="A parody of the Steam store sign-in page for iForgor, a website that helps you remember your real password. Looks like Steam's dark blue store with the STORE, COMMUNITY, ABOUT and SUPPORT header, a filled-in account name, a password field, a blue gradient Sign in button and a QR code panel, except the logo reads iFORGOR in Steam-style wide white capitals. Pressing Sign in checks the typed password against Steam's rules in your browser and sends nothing.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Rubik:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -157,11 +155,14 @@ h1{font-size:32px;font-weight:600;line-height:1.1;color:#fff;margin:0 0 22px;let
   </div>
 </footer>
 
+<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if ([...p].length > 64) return {ok: false, txt: 'Password must be no more than 64 characters.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Steam\u2019s rules.'};
   };
   // end check
