@@ -15,8 +15,14 @@
 .hero .wrap{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "card" "cant"}
 .intro{grid-area:intro}.card{grid-area:card}.cant{grid-area:cant}
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"intro card" "cant card";column-gap:clamp(24px,4vw,56px);row-gap:24px;align-items:start}.intro{align-self:end}}
-.goldie{display:block;width:clamp(96px,13vw,168px);height:auto;image-rendering:pixelated;margin:0 0 18px;animation:bob 1.6s steps(1,end) infinite}
+.poke{position:relative;display:block;width:clamp(96px,13vw,168px);margin:0 0 18px;padding:0;border:0;border-radius:6px;background:none;box-shadow:none;min-height:0;min-width:0;cursor:pointer}
+.poke:hover,.poke:active{background:none;box-shadow:none;transform:none}
+.goldie{display:block;width:100%;height:auto;image-rendering:pixelated;animation:bob 1.6s steps(1,end) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.say{position:absolute;left:56%;bottom:80%;z-index:1;padding:6px 12px;background:#fff;color:#0e1a4a;border:3px solid #0e1a4a;box-shadow:3px 3px 0 #0e1a4a;font:700 clamp(16px,1.6vw,20px)/1.1 "Pixelify Sans",Inter,sans-serif;font-variant-ligatures:none;white-space:nowrap;transform-origin:0 100%;animation:pop .18s steps(3,end)}
+.say::before{content:"";position:absolute;left:12px;top:100%;width:9px;height:9px;background:#fff;border:solid #0e1a4a;border-width:0 3px 3px 3px}
+.say::after{content:"";position:absolute;left:6px;top:calc(100% + 9px);width:6px;height:6px;background:#0e1a4a}
+@keyframes pop{from{transform:scale(.4)}}
 .lede{font-size:18px;max-width:30em;margin:0 0 8px}
 .priv{font-size:15px;max-width:34em;margin:0;color:var(--ondeep2)}
 .cant{padding:14px 18px;border:2px dashed color-mix(in srgb,var(--ondeep) 50%,transparent);border-radius:6px;max-width:32em}
@@ -73,7 +79,7 @@ li.bad>.ic{background:var(--red);border-color:var(--red);color:#fff}
 .mock .tl{height:var(--pth,7px);width:var(--ptw,45%);justify-self:var(--pta,center);border-radius:2px;background:var(--pt)}
 .mock .ln{height:12px;border-radius:var(--plr,2px);background:var(--pl);border:1.5px solid transparent;border-color:var(--ple,transparent)}
 .mock .btn{height:var(--pnh,12px);width:var(--pnw,100%);justify-self:var(--pna,stretch);border-radius:var(--pnr,2px);background:var(--pn)}
-@media(prefers-reduced-motion:reduce){.goldie{animation:none}.pcard{transition:none}}
+@media(prefers-reduced-motion:reduce){.goldie,.say{animation:none}.pcard{transition:none}}
 </style>
 </head>
 <body>
@@ -85,9 +91,10 @@ li.bad>.ic{background:var(--red);border-color:var(--red);color:#fff}
 <main>
 <section class="band hero deep"><div class="wrap">
   <div class="intro">
-    <img class="goldie" src="assets/goldie.svg" alt="Goldie, the iForgor goldfish, staring blankly in its bowl" width="168" height="168">
-    <h1>Forgor your password? Let's try to rember 🗿</h1>
-    <p class="lede">Pick the site, type your guess, see which rules it breaks.</p>
+    <button class="poke" id="poke" type="button" aria-label="Poke Goldie the goldfish"><img class="goldie" id="goldie" src="assets/goldie.svg" alt="" width="168" height="168"><span class="say" id="say" hidden>I forgor 💀</span></button>
+    <span class="sr" id="said" aria-live="polite"></span>
+    <h1>Forgor your password?</h1>
+    <p class="lede">Let's try to rember 🗿<br>Pick the site, type your guess, see which rules it breaks.</p>
     <p class="priv">Your password never leaves your browser.</p>
   </div>
   <div class="card" id="checker">
@@ -129,7 +136,6 @@ li.bad>.ic{background:var(--red);border-color:var(--red);color:#fff}
 
 <footer class="band foot deep"><div class="wrap">
   <a class="brand" href="#checker"><img src="assets/favicon.svg" alt="" width="30" height="30">iForgor</a>
-  <p>Sites change their rules without notice. If a site turns down a password this page passes, the site wins.</p>
 </div></footer>
 
 <script src="assets/common-passwords.js"></script>
@@ -268,6 +274,21 @@ show.addEventListener('click', () => {
   pw.focus();
 });
 addEventListener('hashchange', () => setSite(location.hash.slice(1)));
+
+// Poke Goldie: the skull thought bubble turns into "I forgor 💀".
+// Goldie has a three-second memory, so after 3 seconds it forgets and the skull comes back.
+{
+  const poke = $('poke'), img = $('goldie'), say = $('say'), said = $('said');
+  const PLAIN = 'assets/goldie-plain.svg', SKULL = 'assets/goldie.svg';
+  new Image().src = PLAIN;
+  let timer = 0;
+  const forget = () => { clearTimeout(timer); say.hidden = true; img.src = SKULL; said.textContent = ''; };
+  poke.addEventListener('click', () => {
+    if (!say.hidden) { forget(); return; }
+    img.src = PLAIN; say.hidden = false; said.textContent = 'Goldie says: I forgor';
+    timer = setTimeout(forget, 3000);
+  });
+}
 
 let start = location.hash.slice(1);
 if (!byId.has(start)) { try { start = localStorage.getItem('forgor-site'); } catch (e) {} }
