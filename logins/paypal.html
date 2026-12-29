@@ -99,14 +99,21 @@ footer{background:#f7f9fa;color:#6c7378;font-size:13px;line-height:1.5;padding:1
 <script>
 {
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  // PayPal's own easy-password lists, from its sign-up code
+  const EASY = new Set(["3d8Cubaj2E", "apple123", "q1w2e3r4t5", "110110jp", "passw0rd", "angel123", "123qweasdzxc", "a1b2c3d4", "1q2w3e4r5t6y", "admin123", "computer1", "yuantuo2012", "target123", "1qaz2wsx3edc", "Tnk0Mk16VX", "yahoo123", "fuk19600", "YAgjecc826", "arsenal1", "iw14Fi9j", "a1s2d3f4", "q1w2e3r4", "spongebob1", "1q2w3e4r", "welcome1", "oq6_2nbq", "matthew1", "elizabeth1", "starwars1", "william1", "qweasd123", "YUANTUO2012", "R9lw4j8khX", "a838hfiD", "g9l2d1fzPY", "patrick1", "jjcG16dj5K", "testp@ssw0rd", "roblox12", "159753qq", "P3Rat54797", "woaini1314", "aaron431", "pvtagent25", "diamond1", "3rJs1la7qE", "hallo123", "qwe12845k", "scooter1", "india123", "monster1", "madison1", "fuckyou1", "fuckoff1", "6V21wbgad", "yankees1", "18atcskD2W", "qazwsx123", "spiderman1", "jackson1", "3Odi15ngxB", "butterfly1", "restpasswordZX3D56", "ncc1701d", "a1314520", "pokemon1", "richard1", "P@ssw0rd", "N0=Acc3ss", "N8ZGT5P0sHw", "newyork1", "password123", "raiders1", "1232323q", "Usuckballz1", "123qweasd", "qqww1122", "michael1", "zag12wsx", "1q2w3e4r5", "samsung1", "pa55word", "nO41ko4ilC", "chocolate1", "d2Xyw89sxJ", "1password", "letmein1", "Passw0rd", "iG4abOX4", "W5tXn36alfW", "password12", "heather1", "melissa1", "zaq12wsx", "111222tianya", "uQA9Ebw445", "1v7Upjw3nT", "Bajaonel12", "qwe123qwe", "michelle1", "myspace123", "destiny1", "testing123", "Sojdlg123aljg", "12qwaszx", "Groupd2013", "password2", "agent007", "sunshine1", "pwd321DD", "jennifer1", "qwe10345q", "D1lakiss", "psw4auto", "babygirl1", "picture1", "iloveyou2", "1qaz2wsx", "fwe123256", "hello123", "friends1", "1g2w3e4r", "brandon1", "qti7Zxh18U", "career121", "mustang1", "08mart1980", "happy123", "super123", "chicken1", "1q2w3e4r5t", "Indya123", "29rsavoy", "q1w2e3r4t5y6", "chelsea1", "alexander1", "FQRG7CS493", "x4ivygA51F", "3odi15ngxb", "jessica1", "defaultPassw0rd", "1a2b3c4d", "1qa2ws3ed", "{SHA}41917357", "samantha1", "Gi9iejp26L", "dIWtgm8492", "america1", "cameron1", "Ghjghjghj9", "jasmine1", "j38ifUbn", "roblox123", "charlie1", "asshole1", "welcome123", "fuckyou2", "123qwe123", "cowboys1", "whatever1", "blessed1", "1qazxsw2", "freedom1", "bubbles1", "anthony1", "asdasd123", "2702na94"]), EASY_CI = new Set(["access14", "baseball1", "blink182", "football1", "iloveyou1", "jordan23", "liverpool1", "myspace1", "password1", "princess1", "rush2112", "slipknot1", "superman1", "trustno1", "passwort1"]);
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
     const n = [...p].length, miss = [];
     if (n < 8) miss.push('at least 8 characters');
     if (n > 20) miss.push('no more than 20 characters');
-    if (!/[^A-Za-z\s]/.test(p)) miss.push('a number or a symbol');
     if (/\s/.test(p)) miss.push('no spaces');
-    if (/(.)\1{3}/u.test(p)) miss.push('no character more than 3 times in a row');
+    if (/[^\x20-\x7E]/.test(p)) miss.push('only standard keyboard characters');
+    if ([/[a-z]/i, /[0-9]/, /[~!@#$%*()^&+=]/].filter(r => r.test(p)).length < 2) miss.push('2 of: letters, numbers, symbols (like !@#$%^)');
+    if (/(.)\1{3}/i.test(p)) miss.push('no character 4 or more times in a row');
+    if (/0123|1234|2345|3456|4567|5678|6789|7890|8901|9012|2109|1098|0987|9876|8765|7654|6543|5432|4321|3210/.test(p)) miss.push('no consecutive numbers (like 1234 or 4321)');
+    if (/qwer|wert|erty|rtyu|tyui|yuio|uiop|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv|xcvb|cvbn|vbnm|QWER|WERT|ERTY|RTYU|TYUI|YUIO|UIOP|ASDF|SDFG|DFGH|FGHJ|GHJK|HJKL|ZXCV|XCVB|CVBN|VBNM|MNBV|NBVC|BVCX|VCXZ|LKJH|KJHG|JHGF|HGFD|GFDS|FDSA|POIU|OIUY|IUYT|UYTR|YTRE|TREW|REWQ|mnbv|nbvc|bvcx|vcxz|lkjh|kjhg|jhgf|hgfd|gfds|fdsa|poiu|oiuy|iuyt|uytr|ytre|trew|rewq/.test(p)) miss.push('no key sequences (like qwer or rewq)');
+    if (new RegExp("\\`123|890-|90-=|iop\\[|op\\[\\]|p\\[\\]\\\\|jkl\\;|kl\\;'|bnm,|nm,.|m,.\\/|~!@\\#|!@\\#$|@#\\$%|#\\$%\\^|\\$%\\^&|\\%\\^&\\*|\\^&\\*\\(|&\\*\\(\\)|\\*\\(\\)\\_|\\(\\)\\_\\+|iop\\[|op\\[\\]|p\\[\\]\\\\|BNM<|NM<>|M<>\\?|IOP{}|OP{}|P{}\\|").test(p)) miss.push('no symbol key sequences (like ~!@#)');
+    if (!miss.length && (EASY.has(p) || EASY_CI.has(p.toLowerCase()))) return {ok: false, txt: 'Password is too easy to guess.'};
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits PayPal\u2019s rules.'};
   };
   // end check

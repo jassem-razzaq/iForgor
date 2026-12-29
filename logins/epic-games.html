@@ -101,8 +101,9 @@ h1{font-size:22px;font-weight:600;line-height:1.3;text-align:center;margin:0 0 2
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    const miss = [];
-    if ([...p].length < 10) miss.push('at least 10 characters');
+    const n = [...p].length, miss = [];
+    if (n < 10) miss.push('at least 10 characters');
+    if (n > 256) miss.push('no more than 256 characters');
     if (!/[A-Za-z]/.test(p)) miss.push('a letter');
     if (!/[0-9]/.test(p)) miss.push('a number');
     if (/\s/.test(p)) miss.push('no spaces');

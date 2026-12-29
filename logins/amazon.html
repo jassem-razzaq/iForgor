@@ -106,6 +106,7 @@ footer{width:100%;margin-top:26px;padding-bottom:28px;text-align:center}
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if ([...p].length < 6) return {ok: false, txt: 'Password must be at least 6 characters.'};
+    if ([...p].length > 1024) return {ok: false, txt: 'Password must be 1024 characters or fewer.'};
     return {ok: true, txt: '\u2713 Fits Amazon\u2019s rules.'};
   };
   // end check

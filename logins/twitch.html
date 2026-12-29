@@ -162,16 +162,14 @@ h1{margin:0;font-size:20px;font-weight:700;line-height:1.2}
   </div>
 </div>
 
-<script src="../assets/common-passwords.js"></script>
 <script>
 {
   const check = p => {
-    const n = [...p].length;
     if (!p) return {ok: false, txt: 'Enter your password.'};
+    const n = [...p].length;
     if (n < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
     if (n > 71) return {ok: false, txt: 'Password must be 71 characters or fewer.'};
     if (!/^[\x20-\x7E]*$/.test(p)) return {ok: false, txt: 'Password can only use standard keyboard characters.'};
-    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Twitch\u2019s rules.'};
   };
   // end check

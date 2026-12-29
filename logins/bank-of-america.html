@@ -139,15 +139,15 @@ footer .in{padding-top:18px;padding-bottom:24px}
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    const miss = [];
-    if ([...p].length < 8) miss.push('at least 8 characters');
-    if ([...p].length > 20) miss.push('no more than 20 characters');
+    const n = [...p].length, miss = [];
+    if (n < 8) miss.push('at least 8 characters');
+    if (n > 20) miss.push('no more than 20 characters');
     if (!/[A-Z]/.test(p)) miss.push('an uppercase letter');
     if (!/[a-z]/.test(p)) miss.push('a lowercase letter');
     if (!/[0-9]/.test(p)) miss.push('a number');
     if ([...p].some(ch => /[^A-Za-z0-9\s]/.test(ch) && !'@#*()+={}/?~;,.-_'.includes(ch))) miss.push('only these symbols: @ # * ( ) + = { } / ? ~ ; , . - _');
     if (/\s/.test(p)) miss.push('no spaces');
-    if (/(.)\1{3}/u.test(p)) miss.push('no character more than 3 times in a row');
+    if (/([a-zA-Z0-9])\1{3}/i.test(p)) miss.push('no letter or number more than 3 times in a row');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Bank of America\u2019s rules.'};
   };
   // end check

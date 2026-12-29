@@ -107,6 +107,8 @@ footer span{margin-left:8px;margin-right:8px;color:#000;cursor:default;white-spa
     if (!p) return {ok: false, txt: 'Enter your password.'};
     const miss = [];
     if ([...p].length < 8) miss.push('at least 8 characters');
+    if ([...p].length > 127) miss.push('no more than 127 characters');
+    if (!/^[\x20-\x7E]*$/.test(p)) miss.push('only standard keyboard characters');
     const kinds = [/[A-Z]/, /[a-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length;
     if (kinds < 2) miss.push('at least 2 of: uppercase letters, lowercase letters, numbers, symbols');
     if (miss.length) return {ok: false, txt: 'Password needs ' + list(miss) + '.'};

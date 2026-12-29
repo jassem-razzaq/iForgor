@@ -154,9 +154,9 @@ footer{padding:0 16px 52px;font-size:12px;line-height:16px;color:#737373;text-al
 <script>
 {
   const ruleCheck = p => {
-    const n = [...p].length;
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    if (n < 6) return {ok: false, txt: 'Password must be at least 6 characters.'};
+    if ([...p].length < 6) return {ok: false, txt: 'Password must be at least 6 characters.'};
+    if (!/\S/.test(p)) return {ok: false, txt: 'Password can\u2019t be only spaces.'};
     return {ok: true, txt: '\u2713 Fits Instagram\u2019s rules.'};
   };
   const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };

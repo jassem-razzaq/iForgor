@@ -123,8 +123,9 @@ footer{border-top:1px solid #2a2c30;padding:32px 20px 40px;color:#a3a5aa}
 {
   const ruleCheck = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
-    if ([...p].length > 200) return {ok: false, txt: 'Password must be no more than 200 characters.'};
+    if (p.length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if (p.length > 200) return {ok: false, txt: 'Password must be no more than 200 characters.'};
+    if (!/\S/.test(p)) return {ok: false, txt: 'Password can\u2019t be only spaces.'};
     return {ok: true, txt: '\u2713 Fits Roblox\u2019s rules.'};
   };
   const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };

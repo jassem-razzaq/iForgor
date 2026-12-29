@@ -135,8 +135,7 @@ form{width:100%;display:flex;flex-direction:column;align-items:center}
     const n = [...p].length, miss = [];
     if (n < 8) miss.push('at least 8 characters');
     if (n > 128) miss.push('no more than 128 characters');
-    if (!/[A-Za-z]/.test(p)) miss.push('a letter');
-    if (!/[^A-Za-z\s]/.test(p)) miss.push('a number or a symbol');
+    if ([/[A-Za-z]/, /[0-9]/, /[\x20-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]/, /[^\x20-\x7f]/].filter(r => r.test(p)).length < 2) miss.push('two of these: a letter, a number or a symbol');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Riot\u2019s rules.'};
   };
   // end check

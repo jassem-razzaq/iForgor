@@ -164,6 +164,7 @@ h1{font-size:32px;font-weight:600;line-height:1.1;color:#fff;margin:0 0 22px;let
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
     if ([...p].length > 64) return {ok: false, txt: 'Password must be no more than 64 characters.'};
+    if (!/^[\x20-\x7E]*$/.test(p)) return {ok: false, txt: 'Password can only contain standard keyboard characters.'};
     if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Steam\u2019s rules.'};
   };

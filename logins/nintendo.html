@@ -145,7 +145,8 @@ footer{background:#fff;border-top:1px solid #e2e2e2;color:#757575;font-size:12px
     const n = [...p].length, miss = [];
     if (n < 8) miss.push('at least 8 characters');
     if (n > 20) miss.push('no more than 20 characters');
-    if ([/[A-Za-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length < 2) miss.push('at least 2 of: letters, numbers, symbols');
+    if (/[^\x21-\x7E]/.test(p)) miss.push('only letters, numbers and symbols, with no spaces');
+    if ([/[A-Z]/, /[a-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length < 2) miss.push('at least 2 of: uppercase letters, lowercase letters, numbers, symbols');
     if (/(.)\1\1/u.test(p)) miss.push('no character more than twice in a row');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Nintendo\u2019s rules.'};
   };

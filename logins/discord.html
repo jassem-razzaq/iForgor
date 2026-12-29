@@ -92,9 +92,10 @@ input:focus{outline:none;border-color:#00A8FC}
 
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
-    if ([...p].length > 72) return {ok: false, txt: 'Password must be 72 characters or fewer.'};
-    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
+    const t = p.trim();
+    if ([...t].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if (new TextEncoder().encode(t).length > 72) return {ok: false, txt: 'Password must be 72 characters or fewer.'};
+    if (globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(t.toLowerCase())) return {ok: false, txt: 'Password is too common.'};
     return {ok: true, txt: '\u2713 Fits Discord\u2019s rules.'};
   };
   // end check

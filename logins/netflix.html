@@ -108,10 +108,12 @@ footer .links span{text-decoration:underline;cursor:default}
   }).join('');
 
   const ruleCheck = p => {
-    const n = [...p].length;
     if (!p) return {ok: false, txt: 'Enter a password.'};
+    const n = [...p].length;
     if (n < 6) return {ok: false, txt: 'Password must be at least 6 characters.'};
     if (n > 60) return {ok: false, txt: 'Password must be 60 characters or fewer.'};
+    if (!/\S/.test(p)) return {ok: false, txt: 'Password can\u2019t be only spaces.'};
+    if (p.includes('~')) return {ok: false, txt: 'Password should not contain tilde (~).'};
     return {ok: true, txt: '\u2713 Fits Netflix\u2019s rules.'};
   };
   const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };

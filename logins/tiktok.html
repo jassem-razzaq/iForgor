@@ -103,8 +103,9 @@ footer{flex:none;background:#000;color:#fff;display:flex;align-items:center;just
     const n = [...p].length, miss = [];
     if (n < 8) miss.push('at least 8 characters');
     if (n > 20) miss.push('no more than 20 characters');
-    const kinds = [/[A-Za-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length;
-    if (kinds < 2) miss.push('at least 2 of: letters, numbers, symbols');
+    if ([/[A-Za-z]/, /[0-9]/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length < 2) miss.push('at least 2 of: letters, numbers, symbols');
+    if (/\s/.test(p)) miss.push('no spaces');
+    if ([...p].some(ch => /[^A-Za-z0-9\s]/.test(ch) && !'_~!@#$%^&*()+,.:;=<>?/|-[]\\'.includes(ch))) miss.push('only these symbols: _ ~ ! @ # $ % ^ & * ( ) + , . : ; = < > ? / | - [ ] \\');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits TikTok\u2019s rules.'};
   };
   // end check

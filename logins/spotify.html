@@ -109,10 +109,11 @@ hr{border:0;border-top:1px solid #292929;margin:32px 100px}
   const list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const check = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
-    const miss = [];
-    if ([...p].length < 10) miss.push('at least 10 characters');
+    const n = [...p].length, miss = [];
+    if (n < 10) miss.push('at least 10 characters');
+    if (n > 100) miss.push('no more than 100 characters');
     if (!/[A-Za-z]/.test(p)) miss.push('a letter');
-    if (!/[^A-Za-z\s]/.test(p)) miss.push('a number or a symbol');
+    if (!/[0-9!-\/:-@\[\]^_`{-~]/.test(p)) miss.push('a number or a special character');
     return miss.length ? {ok: false, txt: 'Password needs ' + list(miss) + '.'} : {ok: true, txt: '\u2713 Fits Spotify\u2019s rules.'};
   };
   // end check

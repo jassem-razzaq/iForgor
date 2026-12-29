@@ -113,6 +113,7 @@ h1{font-size:31px;line-height:36px;font-weight:800;color:#e7e9ea;margin:20px 0 1
   const ruleCheck = p => {
     if (!p) return {ok: false, txt: 'Enter your password.'};
     if ([...p].length < 8) return {ok: false, txt: 'Password must be at least 8 characters.'};
+    if ([...p].length > 128) return {ok: false, txt: 'Password must be 128 characters or fewer.'};
     return {ok: true, txt: '\u2713 Fits X\u2019s rules.'};
   };
   const check = p => { const r = ruleCheck(p); return r.ok && globalThis.FORGOR_COMMON && globalThis.FORGOR_COMMON.has(p.toLowerCase()) ? {ok: false, txt: 'Password is too common.'} : r; };
